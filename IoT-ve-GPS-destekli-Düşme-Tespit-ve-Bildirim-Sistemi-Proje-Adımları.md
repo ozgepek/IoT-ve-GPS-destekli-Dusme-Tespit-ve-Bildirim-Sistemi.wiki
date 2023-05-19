@@ -40,5 +40,7 @@ Raspberry Pi Pico W'nin ilk kullanımdan önce üzerinde herhangi bir firmware y
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/b58a1f67-84d1-406a-ac53-a9f0ec7644c0)
 
+3- Firmware görseldeki gibi klasörün içine atıldıktan sonra sistem otomatik olarak kendini kapatacaktır ve Pico kodlanmaya hazır hale gelecektir
+
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/f4ac0d5a-5043-4f8a-b0c4-41bbb1197cf7)
 
