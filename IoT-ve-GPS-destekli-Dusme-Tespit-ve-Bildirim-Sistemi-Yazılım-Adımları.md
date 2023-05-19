@@ -163,7 +163,7 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam deÄŸerlerini dÃ
 * `if trigger1count >= 6:`
 * `trigger1 = False`
 *  `trigger1count = 0`  
-*  `sleep_ms(100)and 
+* `sleep_ms(100)`
 
 
 
