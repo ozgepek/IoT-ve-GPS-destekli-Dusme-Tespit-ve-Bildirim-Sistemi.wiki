@@ -30,7 +30,15 @@ IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü 
 
 # Raspberry Pi Pico W sistem kurulumu
 
-Raspberry Pi Pico W'nin ilk kullanımdan önce üzerinde herhangi bir firmware yüklü gelmez. Kullanıcı, Pico'yu programlamak için öncelikle bir firmware dosyasını oluşturması veya indirmesi gereklidir. 
+Raspberry Pi Pico W'nin ilk kullanımdan önce üzerinde herhangi bir firmware yüklü gelmez. Kullanıcı, Pico'yu programlamak için öncelikle bir firmware dosyasını oluşturması veya [indirmesi](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/rp2-pico-w-20230421-unstable-v1.19.1-1018-gec1eeccab.uf2) gereklidir. Bu firmware dosyası, Pico'nun belleğine aktarılması gerekmektedir. Bu işlemi gerçekleştirmek için Pico'nun bilgisayarla USB bağlantısı kurulur. Dosya aktarma işlemi sırasında, Pico'nun "boot" modunda olması gerekmektedir. Boot moduna geçmek için kullanıcı, Pico'nun üzerindeki "BOOTSEL" düğmesine basılmalıdır. Bu, Pico'yu firmware yükleme moduna geçirir ve bilgisayar, Pico'nun dahili belleğine erişim sağlayabilir. Dosya aktarımı tamamlandıktan sonra, Pico'nun "BOOTSEL" düğmesi bırakılarak normal çalışma moduna geçiş yapılır. Pico, belleğine aktarılan firmware'i çalıştırmaya başlar ve belirtilen programı yürütür. Bu yöntem, Raspberry Pi Pico'nun programlanabilirliği ve esnekliği sağlar. Kullanıcılar, farklı projeler için özelleştirilmiş firmware'leri oluşturabilir ve Pico'yu istedikleri şekilde programlayabilirler.
+
+1- Picoyu bilgisayara bağlarken BOOTSEL butonuna basılı tutun 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/d2e0a843-edc4-4276-9f65-eae827c0554e)
+
+2- Pico bilgisayara bağlandığında aşağıdaki görselde yer alan klasör açılacaktır. Bu klasörün içine indirdiğiniz yada kendiniz oluşturduğunuz firmware'leri sürükleyerek bırakınız.
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/b58a1f67-84d1-406a-ac53-a9f0ec7644c0)
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/f4ac0d5a-5043-4f8a-b0c4-41bbb1197cf7)
 
