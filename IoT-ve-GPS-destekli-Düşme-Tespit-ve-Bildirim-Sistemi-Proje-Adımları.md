@@ -64,8 +64,17 @@ Herhangi bir yükleme işlemi yapmadan picomuzu sisteme tanıtmamız gerektir bu
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/545cdd9d-e0b3-491b-b0c2-906042d3a46e)
 
 
-Sol tarafta yer alan files sekmesinden çalıştırmak istediğimiz kodları sağ tıkladıktan sonra upload to seçeneğine seçip raspbery pi picomuzun içine yükleriz. Bu aşamada kütüphanelerimiz olan [PiicoDev_MPU6050.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/PiicoDev_MPU6050.py) ve [PiicoDev_Unified.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/PiicoDev_Unified.py) ayrıca ana kodumuz olan main.py piconun içine yüklenmelidir. Bu aşamadan sonra main.py açılarak üst tarafta bulunan Run (F5) butonuna basılarak yazılım çalıştırılır.
+Sol tarafta yer alan files sekmesinden çalıştırmak istediğimiz kodları sağ tıkladıktan sonra upload to seçeneğine seçip raspbery pi picomuzun içine yükleriz. Bu aşamada kütüphanelerimiz olan [PiicoDev_MPU6050.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/PiicoDev_MPU6050.py) ve [PiicoDev_Unified.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/PiicoDev_Unified.py) ayrıca ana kodumuz olan [main.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/main.py) piconun içine yüklenmelidir. Bu aşamadan sonra main.py açılarak üst tarafta bulunan Run (F5) butonuna basılarak yazılım çalıştırılır.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/3b5cbed6-5eff-4494-9162-e2b1c76dcc99)
+
+## Yazılım Çalışma Prensibi
+
+Sistem üç koşuldan oluşmaktadır. İlk koşulda cihaz ivmelenmeye bakar belli bir değerin üstünde (12 den büyük 3g) ivmelenme varsa ikinci koşula geçer ve ikinci koşulda açı değişimine bakar. Sistem açı değişimi için alt ve üst sınırlar belirlemiştir(30-400 (80-100)) bu aralıkta bir açı değişimi gerçekleşti ise üçüncü koşula geçer. Üçüncü koşulda yine açı değişimine bakılır çünkü kişi artık yerdedir ve sistemde çok büyük bir açı değişimi beklenmemektedir yön aynı kalmalıdır. Açı değişimi belirtilen aralıktaysa eğer sistem kesin olarak düşmeyi kabul eder ve gps verilerini de içeren mail gönderir.
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/1969eee7-19ad-4a45-aff1-ed6e03d1846c)
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/bdabb32d-50c1-4320-b38d-58a2e9abf9bc)
+
+
 
