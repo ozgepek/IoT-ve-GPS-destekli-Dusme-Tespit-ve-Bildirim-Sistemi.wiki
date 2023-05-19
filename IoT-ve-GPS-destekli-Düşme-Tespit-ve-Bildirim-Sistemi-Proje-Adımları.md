@@ -153,7 +153,7 @@ IFTTT içerisinde olan işlemleri tamamladıktan sonra kişiye özel olan API Ke
     `'https://maker.ifttt.com/trigger/Event name /with/key/API KEY',`
 
 
-Düşme gerçekleştiğinde gönderilen e-mail. Konum bilgisi link olarak gönderilmektedir. 
+Düşme gerçekleştiğinde gönderilen e-mail. Konum bilgisi link olarak gönderilmektedir. Detaylı kod açıklamasına [Yazılım Adımları](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/wiki/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi-Yaz%C4%B1l%C4%B1m-Ad%C4%B1mlar%C4%B1) sayfasından ulaşabilirsiniz
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/0d2d4702-72e7-4edf-98b9-cadeb02184f8)
 
