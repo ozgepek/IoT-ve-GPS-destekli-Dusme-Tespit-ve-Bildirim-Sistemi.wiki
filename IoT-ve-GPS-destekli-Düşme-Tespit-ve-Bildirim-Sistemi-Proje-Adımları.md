@@ -76,5 +76,17 @@ Sistem üç koşuldan oluşmaktadır. İlk koşulda cihaz ivmelenmeye bakar bell
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/1969eee7-19ad-4a45-aff1-ed6e03d1846c)
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/bdabb32d-50c1-4320-b38d-58a2e9abf9bc)
 
+# WİFİ ile E-Posta Gönderme
+Raspbery pi pico W ile internete bağlanmak oldukça kolaydır. İçerisinde bulunan wifi modül ile harici bir entegreye gerek duymadan birkaç satır kod ile wifi bağlantısı gerçekleştirebilirsiniz. 
+
+`wlan = network.WLAN(network.STA_IF)`
+
+`wlan.active(True)`
+
+`wlan.connect("wifi adı","wifi şifresi")`
+
+`time.sleep(5)`
+
+`print(wlan.isconnected())`
 
 
