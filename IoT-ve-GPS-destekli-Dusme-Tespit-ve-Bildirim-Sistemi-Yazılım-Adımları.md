@@ -105,44 +105,44 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 * `gX = gyro["x"]`                                Kütüphaneden x eksenindeki gyro çekilir
 * `gY = gyro["y"]`                                Kütüphaneden y eksenindeki gyro çekilir
 * `gZ = gyro["z"]`                                Kütüphaneden z eksenindeki gyro çekilir
-* `Amp=motion.read_accel_abs(False)`
+* `Amp=motion.read_accel_abs(False)`              ivmeölçerden anlık ivme değerini Amp değişkenine okur ve ekrana yazdırır.
 * `print(Amp)`
-* `if Amp <= 4 Amp=motion.read_accel_abs(False)`
+* `if Amp <= 4 Amp=motion.read_accel_abs(False)`   Amp değerinin 4'ten küçük veya eşit olduğunu kontrol eder. Eğer bu koşul sağlanıyorsa, ivmeölçerden tekrar ivme değeri okunur ve ekrana yazdırılır.  
 * `print(Amp)`
-* `if Amp <= 4 and not trigger2:`
-* `trigger1 = True`
-* `print("TRIGGER 1 AKTİF")`
+* `if Amp <= 4 and not trigger2:`          Bu satırlar, Amp değerinin 4'ten küçük veya eşit olduğunu ve trigger2 değişkeninin False olduğunu kontrol eder
+* `trigger1 = True`                        Eğer bu koşullar sağlanıyorsa, trigger1 değişkenine True değeri atanır 
+* `print("TRIGGER 1 AKTİF")`               TRIGGER 1 AKTİF" yazısı ekrana yazdırılır.
 
 * `if trigger1:`
-* `trigger1count += 1`
-* `if Amp >= 12:`
-* `trigger2 = True`
-* `trigger1 = False`
-* `trigger1count = 0`
+* `trigger1count += 1`                   trigger1 değişkeninin True olduğunu kontrol eder. Eğer bu koşul sağlanıyorsa, trigger1count değişkenini bir birim artırır.
+* `if Amp >= 12:`                        Amp değerinin 12'den büyük veya eşit olduğunu kontrol eder. 
+* `trigger2 = True`                      Eğer bu koşul sağlanıyorsa, trigger2 değişkenine True değeri atanır 
+* `trigger1 = False`                     trigger1 değişkenine False değeri atanır
+* `trigger1count = 0`                    
 * `print("TRIGGER 2 AKTİF")`
 
 * `if trigger2:`
-* `trigger2count += 1`
+* `trigger2count += 1`       
 * `ozge = motion.read_gyro_data()`
-* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`
-* `if 30 <= angleChange <= 400:`
-* `trigger3 = True`
-* `trigger2 = False`
+* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`    Açı değişimi yeniden hesaplanır
+* `if 30 <= angleChange <= 400:`                                Açı değişimi belirtilen aralıktamı diye kontrol edilir
+* `trigger3 = True`                                             Aralıkta ise trigger 3 açılır
+* `trigger2 = False`                                            trigger2 kapatılır
 * `trigger2count = 0`
 * `print(angleChange)`
 * `print("TRIGGER 3 AKTİF")`
 * `if trigger3:`
 * `trigger3count += 1`
-* `if trigger3count >= 10:`
+* `if trigger3count >= 10:`                                    Trigger 3 sayacının ondan büyük olup olmadığını kontrol eder                         
 * `ozge = motion.read_gyro_data()`
-* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`     
+* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`     Yeniden bir açı değişimi hesaplar
 * `print(angleChange)`
-* `if 0 <= angleChange <= 11:`
-* `fall = True`
+* `if 0 <= angleChange <= 11:`                                   Açı değişimi belirtilen aralıkta mı kontrol eder
+* `fall = True`                                                  Aralıkta ise düşme gerçekleşmiş olarak kabul eder
 * `trigger3 = False`
 * `trigger3count = 0`
 * `print(angleChange)`
-* `else:`
+* `else:`                                                      Değilse trigger 3 kapanır
 * `trigger3 = False`
 * `trigger3count = 0`
 * `print("TRIGGER 3 KAPATILDI")`
@@ -151,10 +151,10 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 * `print("DUSME GERCEKLESTI")`
 * `fall = False`
 *         
-* `fallGPS = getGPS(gpsModule)`
+* `fallGPS = getGPS(gpsModule)`                             Düşme gerçekleştiğinde GPS fonksiyonu çağrılır
 * `print(fallGPS)`
-* `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`
-* `mesaj_gonder()`
+* `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`  GPS den gelen enlem ve boylam verileri dizidedir
+* `mesaj_gonder()`                            0 enlem 1 boylamdı burada google maps linkine enlem ve boylam verileri eklendi
 * `statusGPS = True`
 
 * `if trigger2count >= 6:`
@@ -163,56 +163,8 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 * `if trigger1count >= 6:`
 * `trigger1 = False`
 *  `trigger1count = 0`  
-*  `sleep_ms(100)and not trigger2:`
-* `trigger1 = True`
-* `print("TRIGGER 1 AKTİF")`
-* `if trigger1:`
-* `trigger1count += 1`
-* `if Amp >= 12:`
-* `trigger2 = True`
-* `trigger1 = False`
-* `trigger1count = 0`
-* `print("TRIGGER 2 AKTİF")`
-* `if trigger2:`
-* `trigger2count += 1`
-* `ozge = motion.read_gyro_data()`
-* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`
-* `if 30 <= angleChange <= 400:`
-* `trigger3 = True`
-* `trigger2 = False`
-* `trigger2count = 0`
-* `print(angleChange)`
-* `print("TRIGGER 3 AKTİF")`
-* `if trigger3:`
-* `trigger3count += 1`
-* `if trigger3count >= 10:`
-* `ozge = motion.read_gyro_data()`
-* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`       
-* `print(angleChange)`
-* `if 0 <= angleChange <= 11:`
-* `fall = True`
-* `trigger3 = False`
-* `trigger3count = 0`
-* `print(angleChange)`
-* `else:`
-* `trigger3 = False`
-* `trigger3count = 0`
-* `print("TRIGGER 3 KAPATILDI")`
-* `if fall:`
-* `print("DUSME GERCEKLESTI")`
-* `fall = False`       
-* `fallGPS = getGPS(gpsModule)`
-* `print(fallGPS)`
-* `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`
-* `mesaj_gonder()`
-* `statusGPS = True`
-* `if trigger2count >= 6:`
-* `trigger2 = False`
-* `trigger2count = 0`
-* `if trigger1count >= 6:`
-* `trigger1 = False`
-* `trigger1count = 0`  
-* `sleep_ms(100)`
+*  `sleep_ms(100)and 
+
 
 
     
