@@ -8,8 +8,16 @@ IoT ve GPS destekli Düşme Tespit ve Bildirim Sistemi, insan hayatını koruma 
 
 Proje kapsamında kullanılacak ola [Raspberry pi pico W](https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html#raspberry-pi-pico-w) Çift çekirdekli Arm Cortex M0 + işlemciye, 133MHz saat frekansına, 264KB RAM, 2 MB dahili flash belleğe, 2.4GHz 802.11b/g/n wifi kablosuz bağlantıya, Bluetooth 4.2 ve Bluetooth Low Energye sahiptir. Fiyat olarak en yakın muadilleri [Arduino nano](https://www.arduino.cc/en/uploads/Main/ArduinoNanoManual23.pdf), [Stm32f103c](https://www.st.com/resource/en/datasheet/stm32f103cb.pdf) ve [raspberry pi pico](https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html#raspberry-pi-pico)dur. Arduino nano ARM tabanlı çekirdeğe sahip değildir bu bakımdan maliyet olarak düşük olsa da giyilebilir teknolojiler için uygun bir seçenek değildir. Rapberyy pi pico ve STM32f103c ARM tabanlı işlemciye sahiptir bu bakımdan giyilebilir teknolojiler için uygundur fakat içerisinde bluetooth ya da wifi barındırmamaktadır, dışarıdan harici bir bağlantı istemektedir bu durum maliyeti arttıran bir durumdur bundan dolayı IoT tabanlı bir sistem için tercih edilmemiştir. Raspberyy pi pico W 51mm x 21mm x 3.5mm oldukça ufak boyutlara ve 26-pinli bir GPIO başlığı, 3 adet Analog Giriş, 2 adet UART, 2 adet I2C, 2 adet SPI, 16 adet PWM kanalına sahiptir. Raspberry pi pico W ARM tabanlı işlemci olmasıyla ufak boyutlarıyla içerisine dahil wifi modülü bulunmasıyla yeterli pin sayısı ve hafızası ile IoT ve GPS destekli Düşme Tespit ve Bildirim Sistemi projesi için uygun fiyatlı ve gerekli olan tüm özellikleri barındıran bir geliştirme kartıdır.
 
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/8b7e9bc0-eb1e-4624-8910-5ebf264aa67d)
+
+
 ## [MPU 6050 Açı İvme Sensörü](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf)
 IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü açı ivme sensörü ile tespit edilecektir. MPU6050 3 eksen(x,y,z) ölçüm yapabilen bir açısal hız ölçer (jiroskop) ve bir ivme ölçer içeren bir IMU (Inertial Measurement Unit) sensörüdür. 16 bit çözünürlüğe, ±2g, ±4g, ±8g, ±16g ivme ve ±250, ±500, ±1000, ±2000 derece/saniye açısal hız ölçme aralığına sahiptir. I2C ve SPI haberleşme protokollerini kullanır hata oranı ± 0.5% dir. 
 
-[NEO7M GPS](https://content.u-blox.com/sites/default/files/products/documents/NEO-7_DataSheet_%28UBX-13003830%29.pdf)
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/84050a2d-cb85-44af-a54a-a199e91a07ef)
+
+
+## [NEO7M GPS](https://content.u-blox.com/sites/default/files/products/documents/NEO-7_DataSheet_%28UBX-13003830%29.pdf)
 IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü konum GPS ile belirlenecektir. NEO 7M GPS modülü 2.5 metre hassasiyete, 56 kanala sahiptir. GLONASS(Rus navigasyon sistemi)'ı destekler ve UART haberleşme protokolünü kullanır. Piyasada oldukça kolay bulunabilmesi ve düşük maliylidir.
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/268b922c-c963-49fd-ac81-0cf1cce68d24)
