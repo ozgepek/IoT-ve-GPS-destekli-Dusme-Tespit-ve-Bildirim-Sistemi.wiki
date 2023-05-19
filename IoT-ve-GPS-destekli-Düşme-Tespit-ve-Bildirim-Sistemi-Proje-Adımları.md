@@ -18,6 +18,10 @@ IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü 
 
 
 ## [NEO7M GPS](https://content.u-blox.com/sites/default/files/products/documents/NEO-7_DataSheet_%28UBX-13003830%29.pdf)
-IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü konum GPS ile belirlenecektir. NEO 7M GPS modülü 2.5 metre hassasiyete, 56 kanala sahiptir. GLONASS(Rus navigasyon sistemi)'ı destekler ve UART haberleşme protokolünü kullanır. Piyasada oldukça kolay bulunabilmesi ve düşük maliylidir.
+IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü konum GPS ile belirlenecektir. NEO 7M GPS modülü 2.5 metre hassasiyete, 56 kanala sahiptir. GLONASS(Rus navigasyon sistemi)'ı destekler ve UART haberleşme protokolünü kullanır. Piyasada oldukça kolay bulunabilmesi ve düşük maliyetlidir.
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/268b922c-c963-49fd-ac81-0cf1cce68d24)
+
+## IoT ve GPS destekli Tespit ve Bildirim Sistemi blok diyagramı
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/a8c92b28-a401-49db-bf2f-3752107f5b46)
+
