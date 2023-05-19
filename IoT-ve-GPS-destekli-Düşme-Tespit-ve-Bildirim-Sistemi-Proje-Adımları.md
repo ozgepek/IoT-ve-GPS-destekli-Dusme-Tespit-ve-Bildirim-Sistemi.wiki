@@ -26,7 +26,7 @@ IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/a8c92b28-a401-49db-bf2f-3752107f5b46)
 
 ## IoT ve GPS destekli Tespit ve Bildirim Sistemi Pin Bağlantıları
-![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/83fb95a0-342d-496d-a455-abe59ab2fd6f)
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/32217674-f084-4120-99d2-bca9ac2bc68c)
 
 # Raspberry Pi Pico W sistem kurulumu
 
@@ -76,7 +76,7 @@ Sistem üç koşuldan oluşmaktadır. İlk koşulda cihaz ivmelenmeye bakar bell
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/1969eee7-19ad-4a45-aff1-ed6e03d1846c)
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/bdabb32d-50c1-4320-b38d-58a2e9abf9bc)
 
-# WİFİ ile E-Posta Gönderme
+## WİFİ ile E-Posta Gönderme
 Raspbery pi pico W ile internete bağlanmak oldukça kolaydır. İçerisinde bulunan wifi modül ile harici bir entegreye gerek duymadan birkaç satır kod ile wifi bağlantısı gerçekleştirebilirsiniz. 
 
 `wlan = network.WLAN(network.STA_IF)`
@@ -152,6 +152,10 @@ IFTTT içerisinde olan işlemleri tamamladıktan sonra kişiye özel olan API Ke
 
     `'https://maker.ifttt.com/trigger/Event name /with/key/API KEY',`
 
+
+Düşme gerçekleştiğinde gönderilen e-mail. Konum bilgisi link olarak gönderilmektedir. 
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/0d2d4702-72e7-4edf-98b9-cadeb02184f8)
 
 
 
