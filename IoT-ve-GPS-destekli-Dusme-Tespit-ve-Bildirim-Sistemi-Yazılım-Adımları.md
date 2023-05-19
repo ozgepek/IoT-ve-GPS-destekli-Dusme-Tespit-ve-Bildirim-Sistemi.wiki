@@ -98,54 +98,51 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 *     
 *    
 * `accel = motion.read_accel_data() # [ms^-2]`
-*     `aX = accel["x"]`                                Kütüphaneden x açısı çekilir
-*     `aY = accel["y"]`                                Kütüphaneden y açısı çekilir
-*     `aZ = accel["z"]`                                Kütüphaneden z açısı çekilir
-*     
-*     `gyro = motion.read_gyro_data()   # [deg/s]`
-*     `gX = gyro["x"]`                                Kütüphaneden x eksenindeki gyro çekilir
-*     `gY = gyro["y"]`                                Kütüphaneden y eksenindeki gyro çekilir
-*     `gZ = gyro["z"]`                                Kütüphaneden z eksenindeki gyro çekilir
+* `aX = accel["x"]`                                Kütüphaneden x açısı çekilir
+* `aY = accel["y"]`                                Kütüphaneden y açısı çekilir
+* `aZ = accel["z"]`                                Kütüphaneden z açısı çekilir  
+* `gyro = motion.read_gyro_data()   # [deg/s]`
+* `gX = gyro["x"]`                                Kütüphaneden x eksenindeki gyro çekilir
+* `gY = gyro["y"]`                                Kütüphaneden y eksenindeki gyro çekilir
+* `gZ = gyro["z"]`                                Kütüphaneden z eksenindeki gyro çekilir
 * `Amp=motion.read_accel_abs(False)`
-*     `print(Amp)`
-*     `if Amp <= 4 Amp=motion.read_accel_abs(False)`
-*     `print(Amp)`
-*     `if Amp <= 4 and not trigger2:`
-*         `trigger1 = True`
-*         `print("TRIGGER 1 AKTİF")`
+* `print(Amp)`
+* `if Amp <= 4 Amp=motion.read_accel_abs(False)`
+* `print(Amp)`
+* `if Amp <= 4 and not trigger2:`
+* `trigger1 = True`
+* `print("TRIGGER 1 AKTİF")`
 
-*     `if trigger1:`
-*         `trigger1count += 1`
-*         `if Amp >= 12:`
-*             `trigger2 = True`
-*             `trigger1 = False`
-*             `trigger1count = 0`
-*             `print("TRIGGER 2 AKTİF")`
+* `if trigger1:`
+* `trigger1count += 1`
+* `if Amp >= 12:`
+* `trigger2 = True`
+* `trigger1 = False`
+* `trigger1count = 0`
+* `print("TRIGGER 2 AKTİF")`
 
-*     `if trigger2:`
-*         `trigger2count += 1`
-*         `ozge = motion.read_gyro_data()`
-*         `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`
-*         `if 30 <= angleChange <= 400:`
-*             `trigger3 = True`
-*             `trigger2 = False`
-*             `trigger2count = 0`
-*             `print(angleChange)`
-*             `print("TRIGGER 3 AKTİF")`
-
-*     `if trigger3:`
-*         `trigger3count += 1`
-*         `if trigger3count >= 10:`
-*             `ozge = motion.read_gyro_data()`
-*             `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`
-*          
-*             `print(angleChange)`
-*             `if 0 <= angleChange <= 11:`
-*                 `fall = True`
-*                 `trigger3 = False`
-*                 `trigger3count = 0`
-*                 `print(angleChange)`
-*             `else:`
+* `if trigger2:`
+* `trigger2count += 1`
+* `ozge = motion.read_gyro_data()`
+* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`
+* `if 30 <= angleChange <= 400:`
+* `trigger3 = True`
+* `trigger2 = False`
+* `trigger2count = 0`
+* `print(angleChange)`
+* `print("TRIGGER 3 AKTİF")`
+* `if trigger3:`
+* `trigger3count += 1`
+* `if trigger3count >= 10:`
+* `ozge = motion.read_gyro_data()`
+* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`     
+* `print(angleChange)`
+* `if 0 <= angleChange <= 11:`
+* `fall = True`
+* `trigger3 = False`
+* `trigger3count = 0`
+* `print(angleChange)`
+* `else:`
 *                 `trigger3 = False`
 *                 `trigger3count = 0`
 *                 `print("TRIGGER 3 KAPATILDI")`
@@ -162,46 +159,38 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 
 *     `if trigger2count >= 6:`
 *         `trigger2 = False`
-*         `trigger2count = 0`
-*         
-
-*     `if trigger1count >= 6:`
-*         `trigger1 = False`
-*         `trigger1count = 0`
-*         
-*     
-*     `sleep_ms(100)and not trigger2:`
-*         `trigger1 = True`
-*         `print("TRIGGER 1 AKTİF")`
-
-*     `if trigger1:`
-*         `trigger1count += 1`
-*         `if Amp >= 12:`
-*             `trigger2 = True`
-*             `trigger1 = False`
-*             `trigger1count = 0`
-*             `print("TRIGGER 2 AKTİF")`
-
-*     `if trigger2:`
-*         `trigger2count += 1`
-*         `ozge = motion.read_gyro_data()`
-*         `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`
-*         `if 30 <= angleChange <= 400:`
-*             `trigger3 = True`
-*             `trigger2 = False`
-*             `trigger2count = 0`
-*             `print(angleChange)`
-*             `print("TRIGGER 3 AKTİF")`
-
-*     `if trigger3:`
-*         `trigger3count += 1`
-*         `if trigger3count >= 10:`
-*             `ozge = motion.read_gyro_data()`
-*             `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`
-*          
-*             `print(angleChange)`
-*             `if 0 <= angleChange <= 11:`
-*  `fall = True`
+* `trigger2count = 0`
+* `if trigger1count >= 6:`
+* `trigger1 = False`
+*  `trigger1count = 0`  
+*  `sleep_ms(100)and not trigger2:`
+* `trigger1 = True`
+* `print("TRIGGER 1 AKTİF")`
+* `if trigger1:`
+* `trigger1count += 1`
+* `if Amp >= 12:`
+* `trigger2 = True`
+* `trigger1 = False`
+* `trigger1count = 0`
+* `print("TRIGGER 2 AKTİF")`
+* `if trigger2:`
+* `trigger2count += 1`
+* `ozge = motion.read_gyro_data()`
+* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`
+* `if 30 <= angleChange <= 400:`
+* `trigger3 = True`
+* `trigger2 = False`
+* `trigger2count = 0`
+* `print(angleChange)`
+* `print("TRIGGER 3 AKTİF")`
+* `if trigger3:`
+* `trigger3count += 1`
+* `if trigger3count >= 10:`
+* `ozge = motion.read_gyro_data()`
+* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`       
+* `print(angleChange)`
+* `if 0 <= angleChange <= 11:`
+* `fall = True`
 * `trigger3 = False`
 * `trigger3count = 0`
 * `print(angleChange)`
