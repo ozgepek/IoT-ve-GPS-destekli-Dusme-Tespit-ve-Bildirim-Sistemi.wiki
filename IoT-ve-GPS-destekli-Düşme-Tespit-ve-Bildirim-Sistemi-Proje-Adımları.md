@@ -28,4 +28,9 @@ IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü 
 ## IoT ve GPS destekli Tespit ve Bildirim Sistemi Pin Bağlantıları
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/83fb95a0-342d-496d-a455-abe59ab2fd6f)
 
+# Raspberry Pi Pico W sistem kurulumu
+
+Raspberry Pi Pico W'nin ilk kullanımı için bir firmware yüklenmesi gerekmektedir. 
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/d2e0a843-edc4-4276-9f65-eae827c0554e)
 
