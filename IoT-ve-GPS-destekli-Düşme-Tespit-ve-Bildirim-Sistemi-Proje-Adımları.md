@@ -34,13 +34,38 @@ Raspberry Pi Pico W'nin ilk kullanımdan önce üzerinde herhangi bir firmware y
 
 1- Picoyu bilgisayara bağlarken BOOTSEL butonuna basılı tutun 
 
+
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/d2e0a843-edc4-4276-9f65-eae827c0554e)
+
 
 2- Pico bilgisayara bağlandığında aşağıdaki görselde yer alan klasör açılacaktır. Bu klasörün içine indirdiğiniz yada kendiniz oluşturduğunuz firmware'leri sürükleyerek bırakınız.
 
+
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/b58a1f67-84d1-406a-ac53-a9f0ec7644c0)
+
 
 3- Firmware görseldeki gibi klasörün içine atıldıktan sonra sistem otomatik olarak kendini kapatacaktır ve Pico kodlanmaya hazır hale gelecektir
 
+
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/f4ac0d5a-5043-4f8a-b0c4-41bbb1197cf7)
+
+# Sistem yazılımı
+
+Sistemin yazılımı pythonda yapılmıştır. Geliştirme ortamı olarak [Thonny IDE](https://thonny.org/) kullanılmıştır. 
+Thony IDE kurulduktan sonra açıldığında arayüz aşağıdaki gibi gözükmektedir. Sol tarafta bulunan Files sekmesi açılır. Bu sekmede indirdiğimiz yada oluşturacağımız kodlar bulunur. 
+ 
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/9615b50d-252f-43ed-a3a5-9a3deebd43f4)
+
+
+Herhangi bir yükleme işlemi yapmadan picomuzu sisteme tanıtmamız gerektir bu aşamada Run sekmesinin içine girip Configure interpreter seçeneğine tıklıyoruz. Açılan Options sayfasında kullanacağımız işlemciyi (Raspberry pi pico) ve takılı olduğu portu seçiyoruz ok seçeneğine tıklayarak ayarlamaları bitirmiş oluyoruz. 
+
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/545cdd9d-e0b3-491b-b0c2-906042d3a46e)
+
+
+Sol tarafta yer alan files sekmesinden çalıştırmak istediğimiz kodları sağ tıkladıktan sonra upload to seçeneğine seçip raspbery pi picomuzun içine yükleriz. Bu aşamada kütüphanelerimiz olan Piico_Dev_MPU6050.py ve Piico_Dev_MPU6050.py ayrıca ana kodumuz olan main.py piconun içine yüklenmelidir. Bu aşamadan sonra main.py açılarak üst tarafta bulunan Run (F5) butonuna basılarak yazılım çalıştırılır.
+
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/3b5cbed6-5eff-4494-9162-e2b1c76dcc99)
 
