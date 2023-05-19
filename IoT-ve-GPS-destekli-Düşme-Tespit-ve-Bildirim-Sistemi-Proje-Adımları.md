@@ -89,4 +89,48 @@ Raspbery pi pico W ile internete bağlanmak oldukça kolaydır. İçerisinde bul
 
 `print(wlan.isconnected())`
 
+## [IFTTT](https://ifttt.com/explore)
+IFTTT, "If This, Then That" (Eğer Bu, O Zaman Şunu) ifadesinin kısaltması olan bir çevrimiçi hizmettir. IFTTT, farklı web uygulamaları ve hizmetleri arasında bağlantılar kurmayı ve otomatik görevleri gerçekleştirmeyi sağlayan bir otomasyon platformudur. Sistemin kullanıcılara e posta göndermesi bu platform ile sağlanmıştır. IFTTT, kullanıcıların farklı platformlar arasında tetikleyici ve tepki verici olaylar oluşturmasına olanak tanır. Tetikleyici (trigger) olaylar, belirli bir şartın gerçekleşmesi durumunda başlatılan eylemleri ifade eder. Tepki (action) olayları ise tetikleyici olay gerçekleştiğinde gerçekleştirilen eylemleri ifade eder. Düşme tespit sisteminde tetikleyici olarak düşmenin tespit edilmesi kullanılmıştır. 
+
+1- IFTTT web sitesine girilir ve bir hesap oluşturulur ardından sol tarafta bulunan create butonuna tıklanır. 
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/b745859f-c053-48ba-8fda-2c4dd693ef65)
+
+2- Create butonuna tıkladıktan sonra karşımıza aşağıdaki gibi ıf This, Then That seçenekleri gelecektir. İl adım olarak ıf This seçeneği seçilir.
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/8e9dbc5d-2a36-460e-8b58-fcf28a000d42)
+
+3- If This seçeneğinin seçilmesinin ardından site bizden bir servis seçmemizi beklemektedir. Bu proje için [Webhooks](https://en.wikipedia.org/wiki/Webhook) kullanılmıştır
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/988df270-bf11-47fc-9883-848ecced23e9)
+
+4- Webhooks içerisinde iki seçenek sunulmaktadır. Burada receive a web request seçeneği sistem için yeterli gelmektedir.
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/ba09427b-d6a2-4eb5-aa94-c0076f3e8c58)
+
+5- receive a web request seçeneğini seçtikten sonra sistem bizden bir Event Name girmemizi istemektedir. Bu isim kod gömülü sistemimizin kod kısmında kullanılacaktır
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/6c0eee92-cd25-4623-a687-f12642f5fd40)
+
+6- If kısmının tamamlanmasının ardından Then That seçeneğine geçilir
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/609eb9f4-1f14-494b-8e72-31589fbb22aa)
+
+7- Bu aşama içinde sistem bizden bir web server seçmemizi istemektedir. Sistemde haberleşme için gmail kullanılacağından web server olarak gmail seçilmiştir
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/939d5c72-0d9b-48c4-b971-084b505935ef)
+
+8-  Web server olarak gmail seçildikten açılan sayfada send an e mail seçeneği seçilmelidir
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/71361841-5935-4c66-a791-9b2b1c6204cd)
+
+9-  Bu aşamadan sonra son olarak açılan sayfadan gönderici ve alıcı eposta adresleri yazılmaktadır ardından body kısmına gerekli açıklamalar eklenip Extra data kısmına da Value1 harici diğer değerleri sildikten sonra sistemimiz mail göndermek için hazır hale gelemektedir.
+
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/69ab093b-0b91-4067-a2fa-ff46a6495a71)
+
+
+
+
+
+
 
