@@ -38,34 +38,38 @@
 * `url = "https://www.google.com/maps/search/?api=1&query=" `   Konum bilgisi e posta ya link şeklinde gönderilecektir google maps linki değişten olarak atandı
 * `def mesaj_gonder():`                                         Mesaj gönder fonksiyonu oluşturuluyor
 *     
-*     `gps_readings = {'value1':url}`                           Value 1 url adresimizdir 
-
-*     `request_headers = {'Content-Type': 'application/json'}`   Bu aşamada IFTTT sitesindeki yönlendirme takip edilmiştir
-*     `request = urequests.post(`
-*     `'https://maker.ifttt.com/trigger/Event Name/with/key/API KEY',` IFTTT sisteminden aldığımız Event name ve API key bu kod içerisine yerleştirilir
-*     `json=gps_readings,`
-*     `headers=request_headers)`
-*     `print("mesaj gönderildi")`
+* `gps_readings = {'value1':url}`                           Value 1 url adresimizdir 
+* `request_headers = {'Content-Type': 'application/json'}`   Bu aşamada IFTTT sitesindeki yönlendirme takip edilmiştir
+* `request = urequests.post(`
+* `'https://maker.ifttt.com/trigger/Event Name/with/key/API KEY',` IFTTT sisteminden aldığımız Event name ve API key bu kod içerisine yerleştirilir
+* `json=gps_readings,`
+* `headers=request_headers)`
+* `print("mesaj gönderildi")`
 
 # GPS ile konum tespiti 
-* `def getGPS(gpsModule):`                                           Sonradan çağırabilmek için GPS fonksiyonu oluşturulmaktadır
-*     `global statusGPS, counterGPS`                                 Değişkenler global olarak tanımlandı
-*     `timeout = utime.time() + 8`                                   8 saniye ekleyerek zaman aşımı süresini belirler
-*     `start_time = utime.time()`    
-*     `while counterGPS <=  20:`                                     GPS 20 adımın sonunda bulunamazsa sistem konum olmadan düşme bildirimi gönderecek 
-*         `counterGPS = counterGPS + 1 `               
-*         `if gpsModule.any():`                                      GPS den gelen verilerin kontrolü sağlanır
-*             `line = gpsModule.readline()`                          GPS modülünden bir satır veriyi okur ve line adlı bir değişkene atar. 
-*             `parts = line.split(b',')`                             Bu satır, line değişkenindeki veriyi virgül karakterine göre ayırır ve parts adlı bir liste oluşturur.
-*             `statusGPS = False`                                    Bu değişken, GPS modülünün durumunu temsil eder ve başlangıçta False olarak ayarlanır.
-*             `if len(parts) == 15 and parts[0] == b'$GPGGA':`       parts listesinin uzunluğunun 15 olduğunu ve parts listesinin ilk öğesinin b'$GPGGA' olduğunu kontrol eder.
-*                 `fix = parts[6]`                                   parts[6] öğesi, GPS verilerindeki düzeltme durumunu temsil eder. 
-*                 `if fix == b'0':`                                  Eğer düzeltme durumu "0" ise (yani düzeltilmiş konum bilgisi yoksa), 
-*                     `continue`                                     döngünün bir sonraki adıma atlamasını sağlar
-*                 `latitude = convertToDegree(parts[2], parts[3])`   Bu satırlar, GPS modülünden alınan enlem 
-*                 `longitude = convertToDegree(parts[4], parts[5])`  boylam verilerini derece cinsinden temsil eden latitude ve longitude değişkenlerine dönüştürür.
-*                 `satellites = parts[7].decode()`                   GPS verilerindeki uydu sayısını (satellites) temsil eder
-*                 `GPStime = parts[1][0:2].decode() + ":" + parts[1][2:4].decode() + ":" + parts[1][4:6].decode()`     GPS zamanını (GPStime) çıkarır             
+* `def getGPS(gpsModule):`                                       Sonradan çağırabilmek için GPS fonksiyonu oluşturulmaktadır
+
+* `global statusGPS, counterGPS`                                 Değişkenler global olarak tanımlandı
+
+* `timeout = utime.time() + 8`                                   8 saniye ekleyerek zaman aşımı süresini belirler
+
+* `start_time = utime.time()`    
+
+* `while counterGPS <=  20:`                                   GPS 20 adımın sonunda bulunamazsa sistem konum olmadan düşme bildirimi gönderecek 
+                                   
+* `counterGPS = counterGPS + 1 `               
+* `if gpsModule.any():`                                      GPS den gelen verilerin kontrolü sağlanır
+* `line = gpsModule.readline()`                          GPS modülünden bir satır veriyi okur ve line adlı bir değişkene atar. 
+* `parts = line.split(b',')`                             Bu satır, line değişkenindeki veriyi virgül karakterine göre ayırır ve parts adlı bir liste oluşturur.
+* `statusGPS = False`                                    Bu değişken, GPS modülünün durumunu temsil eder ve başlangıçta False olarak ayarlanır.
+* `if len(parts) == 15 and parts[0] == b'$GPGGA':`       parts listesinin uzunluğunun 15 olduğunu ve parts listesinin ilk öğesinin b'$GPGGA' olduğunu kontrol eder.
+* `fix = parts[6]`                                   parts[6] öğesi, GPS verilerindeki düzeltme durumunu temsil eder. 
+* `if fix == b'0':`                                  Eğer düzeltme durumu "0" ise (yani düzeltilmiş konum bilgisi yoksa), 
+* `continue`                                     döngünün bir sonraki adıma atlamasını sağlar
+* `latitude = convertToDegree(parts[2], parts[3])`   Bu satırlar, GPS modülünden alınan enlem 
+* `longitude = convertToDegree(parts[4], parts[5])`  boylam verilerini derece cinsinden temsil eden latitude ve longitude değişkenlerine dönüştürür.
+* `satellites = parts[7].decode()`                   GPS verilerindeki uydu sayısını (satellites) temsil eder
+* `GPStime = parts[1][0:2].decode() + ":" + parts[1][2:4].decode() + ":" + parts[1][4:6].decode()`     GPS zamanını (GPStime) çıkarır             
 *                 `x = [latitude,longitude] `                        enlem ve boylam verileri ile dizi oluşturulur
 *                 `print(x)`                                         shell e veriler yazdırılır
 *                 `return x`
