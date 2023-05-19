@@ -25,3 +25,7 @@ IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü 
 ## IoT ve GPS destekli Tespit ve Bildirim Sistemi blok diyagramı
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/a8c92b28-a401-49db-bf2f-3752107f5b46)
 
+## IoT ve GPS destekli Tespit ve Bildirim Sistemi Pin Bağlantıları
+![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/83fb95a0-342d-496d-a455-abe59ab2fd6f)
+
+
