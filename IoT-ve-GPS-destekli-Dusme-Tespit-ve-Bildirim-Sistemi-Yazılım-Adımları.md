@@ -143,22 +143,22 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam deÄŸerlerini dÃ
 * `trigger3count = 0`
 * `print(angleChange)`
 * `else:`
-*                 `trigger3 = False`
-*                 `trigger3count = 0`
-*                 `print("TRIGGER 3 KAPATILDI")`
+* `trigger3 = False`
+* `trigger3count = 0`
+* `print("TRIGGER 3 KAPATILDI")`
 
-*     `if fall:`
-*         `print("DUSME GERCEKLESTI")`
-*         `fall = False`
+* `if fall:`
+* `print("DUSME GERCEKLESTI")`
+* `fall = False`
 *         
-*         `fallGPS = getGPS(gpsModule)`
-*         `print(fallGPS)`
-*         `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`
-*         `mesaj_gonder()`
-*         `statusGPS = True`
+* `fallGPS = getGPS(gpsModule)`
+* `print(fallGPS)`
+* `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`
+* `mesaj_gonder()`
+* `statusGPS = True`
 
-*     `if trigger2count >= 6:`
-*         `trigger2 = False`
+* `if trigger2count >= 6:`
+* `trigger2 = False`
 * `trigger2count = 0`
 * `if trigger1count >= 6:`
 * `trigger1 = False`
