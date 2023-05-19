@@ -70,35 +70,34 @@
 * `longitude = convertToDegree(parts[4], parts[5])`  boylam verilerini derece cinsinden temsil eden latitude ve longitude değişkenlerine dönüştürür.
 * `satellites = parts[7].decode()`                   GPS verilerindeki uydu sayısını (satellites) temsil eder
 * `GPStime = parts[1][0:2].decode() + ":" + parts[1][2:4].decode() + ":" + parts[1][4:6].decode()`     GPS zamanını (GPStime) çıkarır             
-*                 `x = [latitude,longitude] `                        enlem ve boylam verileri ile dizi oluşturulur
-*                 `print(x)`                                         shell e veriler yazdırılır
-*                 `return x`
-*         `if utime.time() - start_time > 1:`                                      GPS verilerini periyodik olarak okuyan  bir döngüyü 
-*             `start_time = utime.time()`                                          ve GPS verilerini işleyen bir fonksiyonu içerir.
-*             `gpsModule.write(b"$PMTK220,100*2F\r\n")  # Set update rate to 10Hz` GPS modülünün 10Hz (10 kez saniyede) güncellenmesini sağlar      
-*         `utime.sleep_ms(100)`       
-*         `if counterGPS >= 21:`                                               belirli bir aralıkta tekrarlanan işlemleri kontrol etmek için kullanılır.
-*             `counterGPS = 0`   
+* `x = [latitude,longitude] `                        enlem ve boylam verileri ile dizi oluşturulur
+* `print(x)`                                         shell e veriler yazdırılır
+* `return x`
+* `if utime.time() - start_time > 1:`                                      GPS verilerini periyodik olarak okuyan  bir döngüyü 
+* `start_time = utime.time()`                                          ve GPS verilerini işleyen bir fonksiyonu içerir.
+* `gpsModule.write(b"$PMTK220,100*2F\r\n")  # Set update rate to 10Hz` GPS modülünün 10Hz (10 kez saniyede) güncellenmesini sağlar      
+* `utime.sleep_ms(100)`       
+* `if counterGPS >= 21:`                                               belirli bir aralıkta tekrarlanan işlemleri kontrol etmek için kullanılır.
+* `counterGPS = 0`   
 Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini dönüştürmek için kullanılır. raw_degrees ve direction parametreleri alır. Enlem veya boylamın ham değerini alır ve onu derece ve dakika birimi olarak ayrıştırır. Gerekli dönüşümleri yaparak sonuçları converted değişkenine atar. Eğer yön (kuzey veya doğu) güney veya batı ise, sonucu negatif yapar. Sonuç, ondalık noktadan sonra 6 basamağa formatlanır ve döndürülür.
          
 * `def convertToDegree(raw_degrees, direction):`
-*     `raw_float = float(raw_degrees)`
-*     `degrees = int(raw_float / 100)`
-*     `minutes = (raw_float % 100) / 60.0`
-*     `converted = degrees + minutes`
+* `raw_float = float(raw_degrees)`
+* `degrees = int(raw_float / 100)`
+* `minutes = (raw_float % 100) / 60.0`
+* `converted = degrees + minutes`
 *     
-*     `if direction == b'S' or direction == b'W':`
-*         `converted = -converted`
-*     
-*     `converted = "{0:.6f}".format(converted)`
-*     `return converted`
+* `if direction == b'S' or direction == b'W':`
+* `converted = -converted`    
+* `converted = "{0:.6f}".format(converted)`
+* `return converted`
 
 # Düşme Tespiti
 
 * `while True:`
 *     
 *    
-*     `accel = motion.read_accel_data() # [ms^-2]`
+* `accel = motion.read_accel_data() # [ms^-2]`
 *     `aX = accel["x"]`                                Kütüphaneden x açısı çekilir
 *     `aY = accel["y"]`                                Kütüphaneden y açısı çekilir
 *     `aZ = accel["z"]`                                Kütüphaneden z açısı çekilir
@@ -202,36 +201,29 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 *          
 *             `print(angleChange)`
 *             `if 0 <= angleChange <= 11:`
-*                 `fall = True`
-*                 `trigger3 = False`
-*                 `trigger3count = 0`
-*                 `print(angleChange)`
-*             `else:`
-*                 `trigger3 = False`
-*                 `trigger3count = 0`
-*                 `print("TRIGGER 3 KAPATILDI")`
-
-*     `if fall:`
-*         `print("DUSME GERCEKLESTI")`
-*         `fall = False`
-*         
-*         `fallGPS = getGPS(gpsModule)`
-*         `print(fallGPS)`
-*         `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`
-*         `mesaj_gonder()`
-*         `statusGPS = True`
-
-*     `if trigger2count >= 6:`
-*         `trigger2 = False`
-*         `trigger2count = 0`
-*         
-
-*     `if trigger1count >= 6:`
-*         `trigger1 = False`
-*         `trigger1count = 0`
-*         
-*     
-*     `sleep_ms(100)`
+*  `fall = True`
+* `trigger3 = False`
+* `trigger3count = 0`
+* `print(angleChange)`
+* `else:`
+* `trigger3 = False`
+* `trigger3count = 0`
+* `print("TRIGGER 3 KAPATILDI")`
+* `if fall:`
+* `print("DUSME GERCEKLESTI")`
+* `fall = False`       
+* `fallGPS = getGPS(gpsModule)`
+* `print(fallGPS)`
+* `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`
+* `mesaj_gonder()`
+* `statusGPS = True`
+* `if trigger2count >= 6:`
+* `trigger2 = False`
+* `trigger2count = 0`
+* `if trigger1count >= 6:`
+* `trigger1 = False`
+* `trigger1count = 0`  
+* `sleep_ms(100)`
 
 
     
