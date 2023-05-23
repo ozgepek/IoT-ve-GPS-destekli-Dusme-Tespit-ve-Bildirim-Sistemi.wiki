@@ -154,11 +154,11 @@ IFTTT içerisinde olan işlemleri tamamladıktan sonra kişiye özel olan API Ke
     `'https://maker.ifttt.com/trigger/Event name /with/key/API KEY',`
 
 
-Düşme gerçekleştiğinde gönderilen e-mail. Konum bilgisi link olarak gönderilmektedir. 
+ Konum bilgisi link olarak gönderilmektedir. Bunun için google haritalar linkinin ardına GPS den anlık olarak aldığımız enlem ve boylam verileri eklenmiştir.  
 
 `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`
 
-Kullanıcı düştüğünde e mail adresine aşağıdaki mail iletilir. Bu mail içerisinde kullanıcının düştüğü ve tıklandığında google haritalardan doğrudan kişinin konumunu gösteren bir konum linki bulunur.   
+Tüm bu aşamalardan sonra sistem çalışmak için hazır hale gelecektir. Kullanıcı düştüğünde e mail adresine aşağıdaki mail iletilir. Bu mail içerisinde kullanıcının düştüğü ve tıklandığında google haritalardan doğrudan kişinin konumunu gösteren bir konum linki bulunur.   
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/0d2d4702-72e7-4edf-98b9-cadeb02184f8)
 
