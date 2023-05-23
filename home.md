@@ -1,3 +1,4 @@
+# **IoT ve GPS destekli Dusme Tespit ve Bildirim Sistemi Proje Adımları**
 # **Proje Özeti**
 
 IoT ve GPS destekli Düşme Tespit ve Bildirim Sistemi, insan hayatını koruma amacıyla geliştirilmiş bir projedir. Sistem, ivme sensörü ve GPS teknolojisinin birleşimiyle çalışır. İvme sensörü düşme durumunu anında algılar, GPS ise düşme noktasının konumunu tespit eder. Bu sayede ciddi kazaların ve ölüm gibi trajedilerin önüne geçilir. Gerçek zamanlı uyarılarla kullanıcının güvenliği sağlanır ve acil müdahale hızlanır. Özellikle yaşlı bireyler, sporcular, riskli işlerde çalışanlar ve düşme riski taşıyan kişiler için büyük bir güvenlik önlemi sunar. IoT ve GPS destekli Düşme Tespit ve Bildirim Sistemi, teknoloji ve yenilikçilik alanında büyük ilerlemeler sağlayarak insanların güvenle hareket etmelerini ve sevdiklerinin endişelenmesini engeller. 
