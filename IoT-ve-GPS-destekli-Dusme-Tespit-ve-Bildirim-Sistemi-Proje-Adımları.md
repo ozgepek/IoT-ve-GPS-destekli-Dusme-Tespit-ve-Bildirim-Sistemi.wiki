@@ -316,8 +316,7 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 
 * `if fall:`
 * `print("DUSME GERCEKLESTI")`
-* `fall = False`
-*         
+* `fall = False`        
 * `fallGPS = getGPS(gpsModule)`                             Düşme gerçekleştiğinde GPS fonksiyonu çağrılır
 * `print(fallGPS)`
 * `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`  GPS den gelen enlem ve boylam verileri dizidedir
