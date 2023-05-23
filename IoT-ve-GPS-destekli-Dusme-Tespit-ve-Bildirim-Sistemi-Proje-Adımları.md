@@ -201,7 +201,9 @@ Kullanıcı düştüğünde e mail adresine aşağıdaki mail iletilir. Bu mail 
 ##  IFTTT bağlantısı
 * `url = "https://www.google.com/maps/search/?api=1&query=" `   Konum bilgisi e posta ya link şeklinde gönderilecektir google maps linki değişten olarak atandı
 * `def mesaj_gonder():`                                         Mesaj gönder fonksiyonu oluşturuluyor
-*                                                           Bu aşamada IFTTT sitesindeki yönlendirme takip edilmiştir    
+
+Bu aşamada IFTTT sitesindeki yönlendirme takip edilmiştir    
+
 * `gps_readings = {'value1':url}`                           Value 1 url adresimizdir 
 * `request_headers = {'Content-Type': 'application/json'}`  HTTP isteği sırasında kullanılacak başlık bilgilerini tanımlar 
 * `request = urequests.post(`                               HTTP POST isteği göndermek için kullanılır
