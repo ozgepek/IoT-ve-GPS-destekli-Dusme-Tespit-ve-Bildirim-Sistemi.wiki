@@ -287,7 +287,6 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 * `trigger1 = False`                     trigger1 değişkenine False değeri atanır
 * `trigger1count = 0`                    
 * `print("TRIGGER 2 AKTİF")`
-
 * `if trigger2:`
 * `trigger2count += 1`       
 * `ozge = motion.read_gyro_data()`
@@ -313,7 +312,6 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 * `trigger3 = False`
 * `trigger3count = 0`
 * `print("TRIGGER 3 KAPATILDI")`
-
 * `if fall:`
 * `print("DUSME GERCEKLESTI")`
 * `fall = False`        
