@@ -154,6 +154,7 @@ IFTTT içerisinde olan işlemleri tamamladıktan sonra kişiye özel olan API Ke
 
 
 Düşme gerçekleştiğinde gönderilen e-mail. Konum bilgisi link olarak gönderilmektedir. 
+
 `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`
 
 Kullanıcı düştüğünde e mail adresine aşağıdaki mail iletilir. Bu mail içerisinde kullanıcının düştüğü ve tıklandığında google haritalardan doğrudan kişinin konumunu gösteren bir konum linki bulunur.   
@@ -200,10 +201,10 @@ Kullanıcı düştüğünde e mail adresine aşağıdaki mail iletilir. Bu mail 
 ##  IFTTT bağlantısı
 * `url = "https://www.google.com/maps/search/?api=1&query=" `   Konum bilgisi e posta ya link şeklinde gönderilecektir google maps linki değişten olarak atandı
 * `def mesaj_gonder():`                                         Mesaj gönder fonksiyonu oluşturuluyor
-*     
+*                                                           Bu aşamada IFTTT sitesindeki yönlendirme takip edilmiştir    
 * `gps_readings = {'value1':url}`                           Value 1 url adresimizdir 
-* `request_headers = {'Content-Type': 'application/json'}`   Bu aşamada IFTTT sitesindeki yönlendirme takip edilmiştir
-* `request = urequests.post(`
+* `request_headers = {'Content-Type': 'application/json'}`  HTTP isteği sırasında kullanılacak başlık bilgilerini tanımlar 
+* `request = urequests.post(`                               HTTP POST isteği göndermek için kullanılır
 * `'https://maker.ifttt.com/trigger/Event Name/with/key/API KEY',` IFTTT sisteminden aldığımız Event name ve API key bu kod içerisine yerleştirilir
 * `json=gps_readings,`                                    gps_readings değişkeninin JSON (JavaScript Object Notation) formatına dönüştürülmesini sağlar ve oluşturulan JSON verisini json adında bir değişkene atar.
 * `headers=request_headers)`                            HTTP isteği sırasında isteğe özel başlık bilgilerini belirtmek için kullanılan bir parametredir.
