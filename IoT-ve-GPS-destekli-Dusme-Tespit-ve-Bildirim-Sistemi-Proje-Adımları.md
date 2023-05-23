@@ -323,7 +323,6 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 * `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`  GPS den gelen enlem ve boylam verileri dizidedir
 * `mesaj_gonder()`                            0 enlem 1 boylamdı burada google maps linkine enlem ve boylam verileri eklendi
 * `statusGPS = True`
-
 * `if trigger2count >= 6:`
 * `trigger2 = False`
 * `trigger2count = 0`
@@ -332,9 +331,4 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 *  `trigger1count = 0`  
 * `sleep_ms(100)`
 
-
-
-    
-
-
-
+Proje ana kodu ve kütüphaneleri [code](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi) kısmından indiriniz 
