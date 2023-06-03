@@ -162,6 +162,13 @@ Tüm bu aşamalardan sonra sistem çalışmak için hazır hale gelecektir. Kull
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/0d2d4702-72e7-4edf-98b9-cadeb02184f8)
 
+# GPS Kullanırken Dikkat Edilmesi Gerekenler
+1. 7M GPS modülü üzerinde kırmızı ve yeşil olmak üzere iki adet led bulunmaktadır. Kırmızı led GPS güce bağlandığı zaman yanmaktadır yeşil led ise gps uydu sinyali yakaladığı zaman yanmaktadır.
+2. Kapalı alanlarda hatta hava bulutlu olduğunda bile GPS sinyali alamayabilirsiniz. 
+3. GPS sinyali için sistem başlatıldığında konuma göre değişmek ile birlikte bir süre beklemeniz gerekmektedir. 
+4. GPS üzerindeki yeşil led yanıp sönüyorsa mutlaka seri port ekranında konumu görebilmelisiniz
+5. Konum doğruluğu için GPS in kaç uyduya bağlandığı oldukça önemlidir. İki yada üç uyduya bağlandığında konumunuz birkaç metre ötede gözükebilir. 
+
 # IoT ve GPS destekli Dusme Tespit ve Bildirim Sistemi Yazılım Adımları
 ##  Proje kütüphaneleri
 
