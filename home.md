@@ -160,6 +160,8 @@ IFTTT içerisinde olan işlemleri tamamladıktan sonra kişiye özel olan API Ke
 
 Tüm bu aşamalardan sonra sistem çalışmak için hazır hale gelecektir. Kullanıcı düştüğünde e mail adresine aşağıdaki mail iletilir. Bu mail içerisinde kullanıcının düştüğü ve tıklandığında google haritalardan doğrudan kişinin konumunu gösteren bir konum linki bulunur.   
 
+![giphy](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/25c72419-8fd9-458e-a170-bca689789c07) 
+
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/0d2d4702-72e7-4edf-98b9-cadeb02184f8)
 
 # GPS Kullanırken Dikkat Edilmesi Gerekenler
