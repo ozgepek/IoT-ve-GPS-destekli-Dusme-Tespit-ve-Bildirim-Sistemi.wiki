@@ -171,6 +171,10 @@ Tüm bu aşamalardan sonra sistem çalışmak için hazır hale gelecektir. Kull
 4. GPS üzerindeki yeşil led yanıp sönüyorsa mutlaka seri port ekranında konumu görebilmelisiniz
 5. Konum doğruluğu için GPS in kaç uyduya bağlandığı oldukça önemlidir. İki yada üç uyduya bağlandığında konumunuz birkaç metre ötede gözükebilir. 
 
+# Düşme Tespit Sistemi Test Edilirken Dikkat Edilmesi Gerekenler
+1. Projeyi bir kol saatine entegre ettiğimizi düşünelim kolunuzu bir yerlere çarptığınızda veya hareket ettirdiğinizde düşme algılandı diye sahte bir mesaj göndermemesi için sistemin eşik düzeyleri sadece düşmeyi algılayabilecek düzeyde ayarlanmıştır bundan dolayı sistemi board üzerinde test etmek istediğinizde güçlü bir şekilde açıları değişebilecek konumda sistemi düşürmeniz gerekmektedir. 
+2. Sistemi test etmek için yere attığınızda özellikle GPS alıcısının antenine dikkat ediniz mümkünse hareket etmeyecek şekilde sabitleyiniz aksi takdirde antenin kablosu kopabilir ve GPS sinyali alınmayabilir. 
+
 # IoT ve GPS destekli Dusme Tespit ve Bildirim Sistemi Yazılım Adımları
 ##  Proje kütüphaneleri
 
