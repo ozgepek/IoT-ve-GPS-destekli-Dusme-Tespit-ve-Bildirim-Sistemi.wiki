@@ -176,9 +176,9 @@ After all these steps, the system will be ready to operate. When the user falls,
 ![giphy](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/6d8e33da-1188-40d6-9916-538646be42f0)
 
 
-# Düşme Tespit Sistemi Test Edilirken Dikkat Edilmesi Gerekenler
-1. Projeyi bir kol saatine entegre ettiğimizi düşünelim kolunuzu bir yerlere çarptığınızda veya hareket ettirdiğinizde düşme algılandı diye sahte bir mesaj göndermemesi için sistemin eşik düzeyleri sadece düşmeyi algılayabilecek düzeyde ayarlanmıştır bundan dolayı sistemi board üzerinde test etmek istediğinizde güçlü bir şekilde açıları değişebilecek konumda sistemi düşürmeniz gerekmektedir. 
-2. Sistemi test etmek için yere attığınızda özellikle GPS alıcısının antenine dikkat ediniz mümkünse hareket etmeyecek şekilde sabitleyiniz aksi takdirde antenin kablosu kopabilir ve GPS sinyali alınmayabilir. 
+# Things to Consider When Testing the Fall Detection System
+1. Let’s assume we integrated the project into a wristwatch. When you hit your arm somewhere or move it around, the system should not send a false fall detection message. For this reason, the system’s threshold levels are adjusted to detect only actual falls. Therefore, when testing the system on the board, you need to drop it in a way that strongly changes its angles.
+2. When testing the system by dropping it to the ground, pay special attention to the GPS receiver’s antenna. If possible, secure it so it does not move; otherwise, the antenna cable may break, and the GPS may fail to receive signals.
 
 # Things to Consider When Testing the Fall Detection System
 ##  Project Libraries
