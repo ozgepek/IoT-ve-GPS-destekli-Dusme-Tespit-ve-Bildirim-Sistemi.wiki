@@ -12,73 +12,73 @@ Within the scope of the project, the [Raspberry Pi Pico W](https://www.raspberry
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/8b7e9bc0-eb1e-4624-8910-5ebf264aa67d)
 
 
-## [MPU 6050 Açı İvme Sensörü](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf)
-IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü açı ivme sensörü ile tespit edilecektir. MPU6050 3 eksen(x,y,z) ölçüm yapabilen bir açısal hız ölçer (jiroskop) ve bir ivme ölçer içeren bir IMU (Inertial Measurement Unit) sensörüdür. 16 bit çözünürlüğe, ±2g, ±4g, ±8g, ±16g ivme ve ±250, ±500, ±1000, ±2000 derece/saniye açısal hız ölçme aralığına sahiptir. I2C ve SPI haberleşme protokollerini kullanır hata oranı ± 0.5% dir. 
+## [MPU 6050 Angle-Acceleration Sensor](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf)
+In the IoT and GPS-Supported Fall Detection and Notification System, the angle at which a person falls will be detected using an accelerometer sensor. The MPU6050 is an IMU (Inertial Measurement Unit) sensor that includes both a gyroscope for measuring angular velocity and an accelerometer capable of measuring across 3 axes (x, y, z). It offers 16-bit resolution, acceleration measurement ranges of ±2g, ±4g, ±8g, ±16g, and angular velocity measurement ranges of ±250, ±500, ±1000, ±2000 degrees per second. It supports I2C and SPI communication protocols, with an error margin of ±0.5%
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/84050a2d-cb85-44af-a54a-a199e91a07ef)
 
 
 ## [NEO7M GPS](https://content.u-blox.com/sites/default/files/products/documents/NEO-7_DataSheet_%28UBX-13003830%29.pdf)
-IoT ve GPS destekli Düşme Tespit ve Bildirim Sisteminde kişinin düştüğü konum GPS ile belirlenecektir. NEO 7M GPS modülü 2.5 metre hassasiyete, 56 kanala sahiptir. GLONASS(Rus navigasyon sistemi)'ı destekler ve UART haberleşme protokolünü kullanır. Piyasada oldukça kolay bulunabilmesi ve düşük maliyetlidir.
+In the IoT and GPS-Supported Fall Detection and Notification System, the location of a person’s fall will be determined using GPS. The NEO-7M GPS module offers 2.5-meter accuracy and supports 56 channels. It is compatible with GLONASS (the Russian navigation system) and uses the UART communication protocol. It is widely available on the market and is a low-cost solution.
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/268b922c-c963-49fd-ac81-0cf1cce68d24)
 
-## IoT ve GPS destekli Tespit ve Bildirim Sistemi blok diyagramı
+## Block Diagram of the IoT and GPS-Supported Detection and Notification System
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/a8c92b28-a401-49db-bf2f-3752107f5b46)
 
-## IoT ve GPS destekli Tespit ve Bildirim Sistemi Pin Bağlantıları
+## IoT and GPS-Supported Detection and Notification System Pin Connections
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/32217674-f084-4120-99d2-bca9ac2bc68c)
 
-# Raspberry Pi Pico W sistem kurulumu
+# Raspberry Pi Pico W System Setup
 
-Raspberry Pi Pico W'nin ilk kullanımdan önce üzerinde herhangi bir firmware yüklü gelmez. Kullanıcı, Pico'yu programlamak için öncelikle bir firmware dosyasını oluşturması veya [indirmesi](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/rp2-pico-w-20230421-unstable-v1.19.1-1018-gec1eeccab.uf2) gereklidir. Bu firmware dosyası, Pico'nun belleğine aktarılması gerekmektedir. Bu işlemi gerçekleştirmek için Pico'nun bilgisayarla USB bağlantısı kurulur. Dosya aktarma işlemi sırasında, Pico'nun "boot" modunda olması gerekmektedir. Boot moduna geçmek için kullanıcı, Pico'nun üzerindeki "BOOTSEL" düğmesine basılmalıdır. Bu, Pico'yu firmware yükleme moduna geçirir ve bilgisayar, Pico'nun dahili belleğine erişim sağlayabilir. Dosya aktarımı tamamlandıktan sonra, Pico'nun "BOOTSEL" düğmesi bırakılarak normal çalışma moduna geçiş yapılır. Pico, belleğine aktarılan firmware'i çalıştırmaya başlar ve belirtilen programı yürütür. Bu yöntem, Raspberry Pi Pico'nun programlanabilirliği ve esnekliği sağlar. Kullanıcılar, farklı projeler için özelleştirilmiş firmware'leri oluşturabilir ve Pico'yu istedikleri şekilde programlayabilirler.
+Before first use, the Raspberry Pi Pico W does not come with any pre-installed firmware. To program the Pico, the user must first create or [download](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/rp2-pico-w-20230421-unstable-v1.19.1-1018-gec1eeccab.uf2)
+a firmware file. This firmware file needs to be transferred to the Pico’s memory. To perform this process, the Pico is connected to the computer via USB. During the file transfer, the Pico must be in “boot” mode. To enter boot mode, the user must press and hold the BOOTSEL button on the Pico. This puts the Pico into firmware upload mode, allowing the computer to access its internal memory. Once the file transfer is complete, the BOOTSEL button is released, and the Pico switches back to normal operation mode. At this point, the Pico begins to run the firmware that was written to its memory and executes the specified program. This method ensures programmability and flexibility of the Raspberry Pi Pico. Users can create customized firmware for different projects and program the Pico according to their specific needs.
 
-1- Picoyu bilgisayara bağlarken BOOTSEL butonuna basılı tutun 
+1- Hold down the BOOTSEL button while connecting the Pico to the computer.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/d2e0a843-edc4-4276-9f65-eae827c0554e)
 
 
-2- Pico bilgisayara bağlandığında aşağıdaki görselde yer alan klasör açılacaktır. Bu klasörün içine indirdiğiniz yada kendiniz oluşturduğunuz firmware'leri sürükleyerek bırakınız.
+2- When the Pico is connected to the computer, the folder shown in the image below will open. Drag and drop the firmware you have downloaded or created into this folder.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/b58a1f67-84d1-406a-ac53-a9f0ec7644c0)
 
 
-3- Firmware görseldeki gibi klasörün içine atıldıktan sonra sistem otomatik olarak kendini kapatacaktır ve Pico kodlanmaya hazır hale gelecektir
+3- Once the firmware is placed into the folder as shown in the image, the system will automatically close, and the Pico will be ready for programming.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/f4ac0d5a-5043-4f8a-b0c4-41bbb1197cf7)
 
-# Sistem yazılımı
+# System Software
 
-Sistemin yazılımı pythonda yapılmıştır. Geliştirme ortamı olarak [Thonny IDE](https://thonny.org/) kullanılmıştır. 
-Thony IDE kurulduktan sonra açıldığında arayüz aşağıdaki gibi gözükmektedir. Sol tarafta bulunan Files sekmesi açılır. Bu sekmede indirdiğimiz yada oluşturacağımız kodlar bulunur. 
+The system software has been developed in Python. [Thonny IDE](https://thonny.org/) was used as the development environment. After installing Thonny IDE and launching it, the interface appears as shown below. On the left side, the Files tab can be opened. This tab contains the codes that we have downloaded or created.
  
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/9615b50d-252f-43ed-a3a5-9a3deebd43f4)
 
 
-Herhangi bir yükleme işlemi yapmadan picomuzu sisteme tanıtmamız gerektir bu aşamada Run sekmesinin içine girip Configure interpreter seçeneğine tıklıyoruz. Açılan Options sayfasında kullanacağımız işlemciyi (Raspberry pi pico) ve takılı olduğu portu seçiyoruz ok seçeneğine tıklayarak ayarlamaları bitirmiş oluyoruz. 
+Before performing any upload process, we need to introduce our Pico to the system. At this stage, go to the Run menu and click on Configure interpreter. In the Options window that opens, select the processor you will use (Raspberry Pi Pico) and the port it is connected to. By clicking OK, the setup is completed.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/545cdd9d-e0b3-491b-b0c2-906042d3a46e)
 
 
-Sol tarafta yer alan files sekmesinden çalıştırmak istediğimiz kodları sağ tıkladıktan sonra upload to seçeneğine seçip raspbery pi picomuzun içine yükleriz. Bu aşamada kütüphanelerimiz olan [PiicoDev_MPU6050.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/PiicoDev_MPU6050.py) ve [PiicoDev_Unified.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/PiicoDev_Unified.py) ayrıca ana kodumuz olan [main.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/main.py) piconun içine yüklenmelidir. Bu aşamadan sonra main.py açılarak üst tarafta bulunan Run (F5) butonuna basılarak yazılım çalıştırılır.
+From the Files tab on the left side, right-click on the code you want to run, then select Upload to and load it into your Raspberry Pi Pico. At this stage, the libraries [PiicoDev_MPU6050.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/PiicoDev_MPU6050.py) and [PiicoDev_Unified.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/PiicoDev_Unified.py), as well as the main code [main.py](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/blob/main/main.py), must be uploaded to the Pico. After this step, open main.py and click the Run (F5) button at the top to execute the software.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/3b5cbed6-5eff-4494-9162-e2b1c76dcc99)
 
-## Yazılım Çalışma Prensibi
+## Software Working Principle
 
-Sistem üç koşuldan oluşmaktadır. İlk koşulda cihaz ivmelenmeye bakar belli bir değerin üstünde (12 den büyük 3g) ivmelenme varsa ikinci koşula geçer ve ikinci koşulda açı değişimine bakar. Sistem açı değişimi için alt ve üst sınırlar belirlemiştir(30-400 (80-100)) bu aralıkta bir açı değişimi gerçekleşti ise üçüncü koşula geçer. Üçüncü koşulda yine açı değişimine bakılır çünkü kişi artık yerdedir ve sistemde çok büyük bir açı değişimi beklenmemektedir yön aynı kalmalıdır. Açı değişimi belirtilen aralıktaysa eğer sistem kesin olarak düşmeyi kabul eder ve gps verilerini de içeren mail gönderir.
+The system consists of three conditions. In the first condition, the device checks acceleration; if there is acceleration above a certain value (greater than 12, 3g), it moves to the second condition and in the second condition it checks the angle change. The system has defined lower and upper limits for angle change (30–40 (80–100)); if an angle change occurs within this range, it moves to the third condition. In the third condition, it again checks the angle change because the person is now on the ground, and a very large angle change is not expected, the direction should remain the same. If the angle change is within the specified range, the system definitely accepts the fall and sends an email including GPS data.
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/1969eee7-19ad-4a45-aff1-ed6e03d1846c)
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/bdabb32d-50c1-4320-b38d-58a2e9abf9bc)
 
-## WİFİ ile E-Posta Gönderme
-Raspbery pi pico W ile internete bağlanmak oldukça kolaydır. İçerisinde bulunan wifi modül ile harici bir entegreye gerek duymadan birkaç satır kod ile wifi bağlantısı gerçekleştirebilirsiniz. 
+## Sending Email via Wi-Fi
+Connecting to the internet with the Raspberry Pi Pico W is quite simple. With its built-in Wi-Fi module, you can establish a Wi-Fi connection with just a few lines of code, without the need for any external components.
 
 `wlan = network.WLAN(network.STA_IF)`
 
@@ -91,33 +91,34 @@ Raspbery pi pico W ile internete bağlanmak oldukça kolaydır. İçerisinde bul
 `print(wlan.isconnected())`
 
 ## [IFTTT](https://ifttt.com/explore)
-IFTTT, "If This, Then That" (Eğer Bu, O Zaman Şunu) ifadesinin kısaltması olan bir çevrimiçi hizmettir. IFTTT, farklı web uygulamaları ve hizmetleri arasında bağlantılar kurmayı ve otomatik görevleri gerçekleştirmeyi sağlayan bir otomasyon platformudur. Sistemin kullanıcılara e posta göndermesi bu platform ile sağlanmıştır. IFTTT, kullanıcıların farklı platformlar arasında tetikleyici ve tepki verici olaylar oluşturmasına olanak tanır. Tetikleyici (trigger) olaylar, belirli bir şartın gerçekleşmesi durumunda başlatılan eylemleri ifade eder. Tepki (action) olayları ise tetikleyici olay gerçekleştiğinde gerçekleştirilen eylemleri ifade eder. Düşme tespit sisteminde tetikleyici olarak düşmenin tespit edilmesi kullanılmıştır. 
+IFTTT, short for “If This, Then That,” is an online service that enables connections between different web applications and services, allowing automated tasks to be carried out. In this system, email notifications to users are provided through this platform. IFTTT allows users to create triggers and actions between different platforms. Trigger events refer to actions initiated when a specific condition is met, while action events are the responses executed once the trigger occurs. In the fall detection system, the detection of a fall is used as the trigger.
 
-1- IFTTT web sitesine girilir ve bir hesap oluşturulur ardından sol tarafta bulunan create butonuna tıklanır. 
+1- Go to the IFTTT website and create an account, then click the Create button on the left side.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/b745859f-c053-48ba-8fda-2c4dd693ef65)
 
 
-2- Create butonuna tıkladıktan sonra karşımıza aşağıdaki gibi ıf This, Then That seçenekleri gelecektir. İl adım olarak ıf This seçeneği seçilir.
+2- After clicking the Create button, the options If This, Then That will appear as shown below. As the first step, select the If This option.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/8e9dbc5d-2a36-460e-8b58-fcf28a000d42)
 
 
-3- If This seçeneğinin seçilmesinin ardından site bizden bir servis seçmemizi beklemektedir. Bu proje için [Webhooks](https://en.wikipedia.org/wiki/Webhook) kullanılmıştır
+3- After selecting the If This option, the site will ask you to choose a service. For this project, [Webhooks](https://en.wikipedia.org/wiki/Webhook)
+ was used.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/988df270-bf11-47fc-9883-848ecced23e9)
 
 
-4- Webhooks içerisinde iki seçenek sunulmaktadır. Burada receive a web request seçeneği sistem için yeterli gelmektedir.
+4- Within Webhooks, two options are offered. Here, the Receive a web request option is sufficient for the system.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/ba09427b-d6a2-4eb5-aa94-c0076f3e8c58)
 
 
-5- receive a web request seçeneğini seçtikten sonra sistem bizden bir Event Name girmemizi istemektedir. Bu isim kod gömülü sistemimizin kod kısmında kullanılacaktır
+5- After selecting the Receive a web request option, the system asks us to enter an Event Name. This name will be used in the code section of our embedded system.
 
  `'https://maker.ifttt.com/trigger/Event name /with/key/API KEY',`
 
@@ -125,51 +126,51 @@ IFTTT, "If This, Then That" (Eğer Bu, O Zaman Şunu) ifadesinin kısaltması ol
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/6c0eee92-cd25-4623-a687-f12642f5fd40)
 
 
-6- If kısmının tamamlanmasının ardından Then That seçeneğine geçilir
+6- After completing the If part, proceed to the Then That option.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/609eb9f4-1f14-494b-8e72-31589fbb22aa)
 
 
-7- Bu aşama içinde sistem bizden bir web server seçmemizi istemektedir. Sistemde haberleşme için gmail kullanılacağından web server olarak gmail seçilmiştir
+7- At this stage, the system asks us to select a web service. Since Gmail will be used for communication in the system, Gmail has been chosen as the web service.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/939d5c72-0d9b-48c4-b971-084b505935ef)
 
 
-8-  Web server olarak gmail seçildikten açılan sayfada send an e mail seçeneği seçilmelidir
+8-  After selecting Gmail as the web service, choose the Send an email option on the page that appears.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/71361841-5935-4c66-a791-9b2b1c6204cd)
 
 
-9-  Bu aşamadan sonra son olarak açılan sayfadan gönderici ve alıcı eposta adresleri yazılmaktadır ardından body kısmına gerekli açıklamalar eklenip Extra data kısmına da Value1 harici diğer değerleri sildikten sonra sistemimiz mail göndermek için hazır hale gelmektedir.
+9-  At this final stage, enter the sender and recipient email addresses on the page that opens. Then, add the necessary explanations in the Body section, and in the Extra data section, delete all values except Value1. After this, the system is ready to send emails.
 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/69ab093b-0b91-4067-a2fa-ff46a6495a71)
 
 
-IFTTT içerisinde olan işlemleri tamamladıktan sonra kişiye özel olan API Key sistem içerisinden alınır ve main.py dosyası içerisindeki koda API KEY adlı yere yapıştırılır. 
+After completing the processes in IFTTT, the user-specific API Key is obtained from the system and pasted into the code inside the main.py file where it says API KEY.
 
     `'https://maker.ifttt.com/trigger/Event name /with/key/API KEY',`
 
 
- Konum bilgisi link olarak gönderilmektedir. Bunun için google haritalar linkinin ardına GPS den anlık olarak aldığımız enlem ve boylam verileri eklenmiştir.  
+The location information is sent as a link. For this, the real-time latitude and longitude data obtained from the GPS are appended to the Google Maps link.  
 
 `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`
 
-Tüm bu aşamalardan sonra sistem çalışmak için hazır hale gelecektir. Kullanıcı düştüğünde e mail adresine aşağıdaki mail iletilir. Bu mail içerisinde kullanıcının düştüğü ve tıklandığında google haritalardan doğrudan kişinin konumunu gösteren bir konum linki bulunur.   
+After all these steps, the system will be ready to operate. When the user falls, an email is sent to their address. This email states that the user has fallen and includes a location link which, when clicked, directly shows the person’s position on Google Maps.
 
 ![giphy](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/25c72419-8fd9-458e-a170-bca689789c07) 
 
 ![image](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/0d2d4702-72e7-4edf-98b9-cadeb02184f8)
 
-# GPS Kullanırken Dikkat Edilmesi Gerekenler
-1. 7M GPS modülü üzerinde kırmızı ve yeşil olmak üzere iki adet led bulunmaktadır. Kırmızı led GPS güce bağlandığı zaman yanmaktadır yeşil led ise gps uydu sinyali yakaladığı zaman yanmaktadır.
-2. Kapalı alanlarda hatta hava bulutlu olduğunda bile GPS sinyali alamayabilirsiniz. 
-3. GPS sinyali için sistem başlatıldığında konuma göre değişmek ile birlikte bir süre beklemeniz gerekmektedir. 
-4. GPS üzerindeki yeşil led yanıp sönüyorsa mutlaka seri port ekranında konumu görebilmelisiniz
-5. Konum doğruluğu için GPS in kaç uyduya bağlandığı oldukça önemlidir. İki yada üç uyduya bağlandığında konumunuz birkaç metre ötede gözükebilir. 
+# Things to Consider When Using GPS
+1. The 7M GPS module has two LEDs: one red and one green. The red LED lights up when the GPS is powered, while the green LED lights up when the GPS locks onto a satellite signal.
+2. You may not be able to receive a GPS signal indoors, or even when the weather is cloudy.
+3. After the system is started, you may need to wait for a while to get a GPS signal, depending on your location.
+4. If the green LED on the GPS is blinking, you should definitely be able to see the location on the serial port screen.
+5. For location accuracy, the number of satellites the GPS connects to is very important. If it connects to only two or three satellites, your location may appear a few meters off.
 
 
 ![giphy](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi/assets/83868162/6d8e33da-1188-40d6-9916-538646be42f0)
@@ -179,8 +180,8 @@ Tüm bu aşamalardan sonra sistem çalışmak için hazır hale gelecektir. Kull
 1. Projeyi bir kol saatine entegre ettiğimizi düşünelim kolunuzu bir yerlere çarptığınızda veya hareket ettirdiğinizde düşme algılandı diye sahte bir mesaj göndermemesi için sistemin eşik düzeyleri sadece düşmeyi algılayabilecek düzeyde ayarlanmıştır bundan dolayı sistemi board üzerinde test etmek istediğinizde güçlü bir şekilde açıları değişebilecek konumda sistemi düşürmeniz gerekmektedir. 
 2. Sistemi test etmek için yere attığınızda özellikle GPS alıcısının antenine dikkat ediniz mümkünse hareket etmeyecek şekilde sabitleyiniz aksi takdirde antenin kablosu kopabilir ve GPS sinyali alınmayabilir. 
 
-# IoT ve GPS destekli Dusme Tespit ve Bildirim Sistemi Yazılım Adımları
-##  Proje kütüphaneleri
+# Things to Consider When Testing the Fall Detection System
+##  Project Libraries
 
 * `from PiicoDev_MPU6050 import PiicoDev_MPU6050` MPU6050 için gerekli olan kütüphanedir
 * `from PiicoDev_Unified import sleep_ms`         MPU6050 için gerekli olan kütüphanedir
@@ -335,7 +336,7 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 * `fall = False`        
 * `fallGPS = getGPS(gpsModule)`                             Düşme gerçekleştiğinde GPS fonksiyonu çağrılır
 * `print(fallGPS)`
-* `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`  GPS den gelen enlem ve boylam verileri dizidedir
+* `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`  The latitude and longitude data received from the  GPS are in an array
 * `mesaj_gonder()`                            0 enlem 1 boylamdı burada google maps linkine enlem ve boylam verileri eklendi
 * `statusGPS = True`
 * `if trigger2count >= 6:`
@@ -346,4 +347,5 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 *  `trigger1count = 0`  
 * `sleep_ms(100)`
 
-Proje ana kodu ve kütüphaneleri [code](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi) kısmından indiriniz 
+Download the main project code and libraries from the [code](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi)
+ section.
