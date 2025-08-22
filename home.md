@@ -183,14 +183,14 @@ After all these steps, the system will be ready to operate. When the user falls,
 # Things to Consider When Testing the Fall Detection System
 ##  Project Libraries
 
-* `from PiicoDev_MPU6050 import PiicoDev_MPU6050` MPU6050 için gerekli olan kütüphanedir
-* `from PiicoDev_Unified import sleep_ms`         MPU6050 için gerekli olan kütüphanedir
-* `import time`                                   time modülünü içe aktarır, programı belirli bir süre bekletmek için kullanılır
-* `import network`                                Wifi bağlantısı için gerekli olan kütüphanedir
-* `import urequests`                              HTTP istekleri göndermek için kullanılan urequests modülünü içe aktarır.
-* `from machine import Pin, UART`                 GPS UART bağlantısı için gerekli olan kütüphanedir
-* `import utime`                                  Gps için gerekli olan zaman modülünü içeri aktarır
-* `from math import sqrt`                         Açı değişimini tespit edebilmek için kullanılan matematiksel fonksiyon için gerekli olan kütüphanedir
+* from PiicoDev_MPU6050 import PiicoDev_MPU6050 Required library for MPU6050
+* from PiicoDev_Unified import sleep_ms Required library for MPU6050
+* import time Imports the time module, used to pause the program for a certain period
+* import network Required library for Wi-Fi connection
+* import urequests Imports the urequests module, used to send HTTP requests
+* from machine import Pin, UART Required library for GPS UART connection
+* import utime Imports the time module needed for GPS
+* from math import sqrt Required library for the mathematical function used to detect angle changes
 
 ##  Trigger ve counter ayarları
 * `motion = PiicoDev_MPU6050()`
