@@ -278,74 +278,74 @@ Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini d�
 * `converted = "{0:.6f}".format(converted)`
 * `return converted`
 
-##  Düşme Tespiti
+##  Fall Detection
 
-* `while True:`
-*     
-*    
-* `accel = motion.read_accel_data() # [ms^-2]`
-* `aX = accel["x"]`                                Kütüphaneden x açısı çekilir
-* `aY = accel["y"]`                                Kütüphaneden y açısı çekilir
-* `aZ = accel["z"]`                                Kütüphaneden z açısı çekilir  
-* `gyro = motion.read_gyro_data()   # [deg/s]`
-* `gX = gyro["x"]`                                Kütüphaneden x eksenindeki gyro çekilir
-* `gY = gyro["y"]`                                Kütüphaneden y eksenindeki gyro çekilir
-* `gZ = gyro["z"]`                                Kütüphaneden z eksenindeki gyro çekilir
-* `Amp=motion.read_accel_abs(False)`              ivmeölçerden anlık ivme değerini Amp değişkenine okur ve ekrana yazdırır.
-* `print(Amp)`
-* `if Amp <= 4 Amp=motion.read_accel_abs(False)`   Amp değerinin 4'ten küçük veya eşit olduğunu kontrol eder. Eğer bu koşul sağlanıyorsa, ivmeölçerden tekrar ivme değeri okunur ve ekrana yazdırılır.  
-* `print(Amp)`
-* `if Amp <= 4 and not trigger2:`          Bu satırlar, Amp değerinin 4'ten küçük veya eşit olduğunu ve trigger2 değişkeninin False olduğunu kontrol eder
-* `trigger1 = True`                        Eğer bu koşullar sağlanıyorsa, trigger1 değişkenine True değeri atanır 
-* `print("TRIGGER 1 AKTİF")`               TRIGGER 1 AKTİF" yazısı ekrana yazdırılır.
+* while True:
 
-* `if trigger1:`
-* `trigger1count += 1`                   trigger1 değişkeninin True olduğunu kontrol eder. Eğer bu koşul sağlanıyorsa, trigger1count değişkenini bir birim artırır.
-* `if Amp >= 12:`                        Amp değerinin 12'den büyük veya eşit olduğunu kontrol eder. 
-* `trigger2 = True`                      Eğer bu koşul sağlanıyorsa, trigger2 değişkenine True değeri atanır 
-* `trigger1 = False`                     trigger1 değişkenine False değeri atanır
-* `trigger1count = 0`                    
-* `print("TRIGGER 2 AKTİF")`
-* `if trigger2:`
-* `trigger2count += 1`       
-* `ozge = motion.read_gyro_data()`
-* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`    Açı değişimi yeniden hesaplanır
-* `if 30 <= angleChange <= 400:`                                Açı değişimi belirtilen aralıktamı diye kontrol edilir
-* `trigger3 = True`                                             Aralıkta ise trigger 3 açılır
-* `trigger2 = False`                                            trigger2 kapatılır
-* `trigger2count = 0`
-* `print(angleChange)`
-* `print("TRIGGER 3 AKTİF")`
-* `if trigger3:`
-* `trigger3count += 1`
-* `if trigger3count >= 10:`                                    Trigger 3 sayacının ondan büyük olup olmadığını kontrol eder                         
-* `ozge = motion.read_gyro_data()`
-* `angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2)`     Yeniden bir açı değişimi hesaplar
-* `print(angleChange)`
-* `if 0 <= angleChange <= 11:`                                   Açı değişimi belirtilen aralıkta mı kontrol eder
-* `fall = True`                                                  Aralıkta ise düşme gerçekleşmiş olarak kabul eder
-* `trigger3 = False`
-* `trigger3count = 0`
-* `print(angleChange)`
-* `else:`                                                      Değilse trigger 3 kapanır
-* `trigger3 = False`
-* `trigger3count = 0`
-* `print("TRIGGER 3 KAPATILDI")`
-* `if fall:`
-* `print("DUSME GERCEKLESTI")`
-* `fall = False`        
-* `fallGPS = getGPS(gpsModule)`                             Düşme gerçekleştiğinde GPS fonksiyonu çağrılır
-* `print(fallGPS)`
-* `url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1])`  The latitude and longitude data received from the  GPS are in an array
-* `mesaj_gonder()`                            0 enlem 1 boylamdı burada google maps linkine enlem ve boylam verileri eklendi
-* `statusGPS = True`
-* `if trigger2count >= 6:`
-* `trigger2 = False`
-* `trigger2count = 0`
-* `if trigger1count >= 6:`
-* `trigger1 = False`
-*  `trigger1count = 0`  
-* `sleep_ms(100)`
+
+* accel = motion.read_accel_data() # [ms^-2]
+* aX = accel["x"] Gets the x-axis value from the library
+* aY = accel["y"] Gets the y-axis value from the library
+* aZ = accel["z"] Gets the z-axis value from the library
+* gyro = motion.read_gyro_data() # [deg/s]
+* gX = gyro["x"] Gets the gyro value on the x-axis from the library
+* gY = gyro["y"] Gets the gyro value on the y-axis from the library
+* gZ = gyro["z"] Gets the gyro value on the z-axis from the library
+* Amp=motion.read_accel_abs(False) Reads the instantaneous acceleration value from the accelerometer into the variable Amp and prints it to the screen
+* print(Amp)
+* if Amp <= 4 Amp=motion.read_accel_abs(False) Checks if the Amp value is less than or equal to 4. If this condition is met, it reads the acceleration value again from the accelerometer and prints it to the screen
+* print(Amp)
+* if Amp <= 4 and not trigger2: Checks whether the Amp value is less than or equal to 4 and whether trigger2 is False
+* trigger1 = True If these conditions are met, assigns True to the variable trigger1
+* print("TRIGGER 1 ACTIVE") Prints "TRIGGER 1 ACTIVE" to the screen
+
+* if trigger1:
+* trigger1count += 1 Checks if the trigger1 variable is True. If so, increments trigger1count by one
+* if Amp >= 12: Checks whether the Amp value is greater than or equal to 12
+* trigger2 = True If so, assigns True to trigger2
+* trigger1 = False Assigns False to trigger1
+* trigger1count = 0
+* print("TRIGGER 2 ACTIVE")
+* if trigger2:
+* trigger2count += 1
+* ozge = motion.read_gyro_data()
+* angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2) Recalculates the angle change
+* if 30 <= angleChange <= 400: Checks if the angle change is within the specified range
+* trigger3 = True If in range, activates trigger 3
+* trigger2 = False Deactivates trigger2
+* trigger2count = 0
+* print(angleChange)
+* print("TRIGGER 3 ACTIVE")
+* if trigger3:
+* trigger3count += 1
+* if trigger3count >= 10: Checks whether the trigger 3 counter is greater than or equal to 10
+* ozge = motion.read_gyro_data()
+* angleChange=sqrt(ozge['x']**2+ozge['y']**2+ozge['z']**2) Recalculates the angle change again
+* print(angleChange)
+* if 0 <= angleChange <= 11: Checks whether the angle change is within the specified range
+* fall = True If within range, accepts that a fall has occurred
+* trigger3 = False
+* trigger3count = 0
+* print(angleChange)
+* else: Otherwise, trigger 3 is deactivated
+* trigger3 = False
+* trigger3count = 0
+* print("TRIGGER 3 CLOSED")
+* if fall:
+* print("FALL DETECTED")
+* fall = False
+* fallGPS = getGPS(gpsModule) When a fall occurs, the GPS function is called
+* print(fallGPS)
+* url = "https://www.google.com/maps/search/?api=1&query=" + str(fallGPS[0]) + '+' + str(fallGPS[1]) The latitude and longitude data received from the GPS are in an array
+* mesaj_gonder() Latitude (0) and longitude (1) are added to the Google Maps link here
+* statusGPS = True
+* if trigger2count >= 6:
+* trigger2 = False
+* trigger2count = 0
+* if trigger1count >= 6:
+* trigger1 = False
+* trigger1count = 0
+* sleep_ms(100)
 
 Download the main project code and libraries from the [code](https://github.com/ozgepek/IoT-ve-GPS-destekli-Dusme-Tespit-ve-Bildirim-Sistemi)
  section.
