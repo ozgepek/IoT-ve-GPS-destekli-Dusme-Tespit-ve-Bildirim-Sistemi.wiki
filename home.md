@@ -192,80 +192,76 @@ After all these steps, the system will be ready to operate. When the user falls,
 * import utime Imports the time module needed for GPS
 * from math import sqrt Required library for the mathematical function used to detect angle changes
 
-##  Trigger ve counter ayarları
-* `motion = PiicoDev_MPU6050()`
-* `fall = False`                                 Başlangıçta düşme durumunu yok olarak kabul ediyoruz
-* `trigger1 = False`                             Trigger 1 başlangıçta false olarak ayarlanır
-* `trigger2 = False`                             Trigger 2 başlangıçta false olarak ayarlanır
-* `trigger3 = False`                             Trigger 3 başlangıçta false olarak ayarlanır
-* `trigger1count = 0`
-* `trigger2count = 0`
-* `trigger3count = 0`
-* `angleChange = 0`
-* `statusGPS = True`                             Değişkenin başlangıçta GPS durumunun aktif olduğunu veya GPS sinyalinin alındığını ifade eder.
+##  Trigger and Counter Settings
+* `motion = PiicoDev_MPU6050()`  
+* `fall = False`                                 We assume initially that no fall has occurred  
+* `trigger1 = False`                             Trigger 1 is initially set to False  
+* `trigger2 = False`                             Trigger 2 is initially set to False  
+* `trigger3 = False`                             Trigger 3 is initially set to False  
+* `trigger1count = 0`  
+* `trigger2count = 0`  
+* `trigger3count = 0`  
+* `angleChange = 0`  
+* `statusGPS = True`                             Indicates that the GPS status is active at the start or that the GPS signal is being received  
 
-* `gpsModule = UART(1, baudrate=9600, tx=Pin(4), rx=Pin(5))`   GPS in UART pinleri ve baudrate ayarı yapılır
+* `gpsModule = UART(1, baudrate=9600, tx=Pin(4), rx=Pin(5))`   Configures the GPS UART pins and baud rate  
 
-* `TIMEOUT = False`                             Zaman aşımı durumunun başlangıçta olmadığını veya zaman aşımının gerçekleşmediğini ifade eder.
-* `FIX_STATUS = False`                          Başlangıçta düzeltme durumunun olmadığını veya düzeltmenin gerçekleşmediğini ifade eder.
-* `counterGPS = 0`                              21 denemenin sonunda GPS sinyali alınamazsa konum olmadan düşme maili atılacaktır. Bu işlem için gerekli olan counterın başlangıç değeri 0 olarak atanmıştır 
+* `TIMEOUT = False`                             Indicates that initially there is no timeout condition or that a timeout has not occurred  
+* `FIX_STATUS = False`                          Indicates that there is no fix status initially or that a fix has not been achieved  
+* `counterGPS = 0`                              If no GPS signal is received after 21 attempts, a fall notification email will be sent without location. For this, the counter is initially set to 0  
 
-##  İnternet bağlantısı
-* `wlan = network.WLAN(network.STA_IF)`               WLAN modülünü İstasyon (Station) modunda çalışacak şekilde yapılandırır. cihazın bir kablosuz ağa (router'a) bağlanmasını sağlar.
-* `wlan.active(True)`                                 wifi bağlantısını etkinleştirmek için kullanılır
-* `wlan.connect("wifi adı","wifi şifresi")`           Bağlantı için gerekli olan wifi adı ve şifresi girilir
-* `time.sleep(5)`
-* `print(wlan.isconnected())`                         İnternet bağlantısı gerçekleştiğinde seri porta True mesajı gönderir
 
-##  IFTTT bağlantısı
-* `url = "https://www.google.com/maps/search/?api=1&query=" `   Konum bilgisi e posta ya link şeklinde gönderilecektir google maps linki değişten olarak atandı
-* `def mesaj_gonder():`                                         Mesaj gönder fonksiyonu oluşturuluyor
+##  Internet Connection
+* `wlan = network.WLAN(network.STA_IF)`               Configures the WLAN module to operate in Station mode, allowing the device to connect to a wireless network (router).  
+* `wlan.active(True)`                                 Used to enable the Wi-Fi connection  
+* `wlan.connect("wifi name","wifi password")`         The Wi-Fi name and password required for the connection are entered  
+* `time.sleep(5)`  
+* `print(wlan.isconnected())`                         When the internet connection is established, it sends the message True to the serial port  
 
-Bu aşamada IFTTT sitesindeki yönlendirme takip edilmiştir    
+##  IFTTT connection
+* `url = "https://www.google.com/maps/search/?api=1&query=" `   The location information will be sent as a link in the email, and the Google Maps link is assigned as a variable  
+* `def mesaj_gonder():`                                         A message sending function is created  
 
-* `gps_readings = {'value1':url}`                           Value 1 url adresimizdir 
-* `request_headers = {'Content-Type': 'application/json'}`  HTTP isteği sırasında kullanılacak başlık bilgilerini tanımlar 
-* `request = urequests.post(`                               HTTP POST isteği göndermek için kullanılır
-* `'https://maker.ifttt.com/trigger/Event Name/with/key/API KEY',` IFTTT sisteminden aldığımız Event name ve API key bu kod içerisine yerleştirilir
-* `json=gps_readings,`                                    gps_readings değişkeninin JSON (JavaScript Object Notation) formatına dönüştürülmesini sağlar ve oluşturulan JSON verisini json adında bir değişkene atar.
-* `headers=request_headers)`                            HTTP isteği sırasında isteğe özel başlık bilgilerini belirtmek için kullanılan bir parametredir.
-* `print("mesaj gönderildi")`
+At this stage, the redirection on the IFTTT site has been followed
 
-##  GPS ile konum tespiti 
-* `def getGPS(gpsModule):`                                       Sonradan çağırabilmek için GPS fonksiyonu oluşturulmaktadır
+* `gps_readings = {'value1':url}`                           Value 1 is our URL address  
+* `request_headers = {'Content-Type': 'application/json'}`  Defines the header information to be used during the HTTP request  
+* `request = urequests.post(`                               Used to send an HTTP POST request  
+* `'https://maker.ifttt.com/trigger/Event Name/with/key/API KEY',` The Event name and API key obtained from the IFTTT system are placed into this code  
+* `json=gps_readings,`                                      Converts the variable `gps_readings` into JSON (JavaScript Object Notation) format and assigns the generated JSON data to a variable named `json`  
+* `headers=request_headers)`                                A parameter used to specify custom header information during the HTTP request  
+* `print("mesaj gönderildi")`                               Prints "message sent"  
 
-* `global statusGPS, counterGPS`                                 Değişkenler global olarak tanımlandı
+##  Location detection with GPS
+* `def getGPS(gpsModule):` A GPS function is created so it can be called later  
+* `global statusGPS, counterGPS` Variables are defined as global  
+* `timeout = utime.time() + 8` Sets the timeout period by adding 8 seconds  
+* `start_time = utime.time()`  
+* `while counterGPS <=  20:` If GPS is not found after 20 steps, the system will send a drop notification without location  
+* `counterGPS = counterGPS + 1 ` The connection check counter is increased by 1  
+* `if gpsModule.any():` Checks whether there is data coming from the GPS  
+* `line = gpsModule.readline()` Reads one line of data from the GPS module and assigns it to the variable `line`  
+* `parts = line.split(b',')` Splits the data in the variable `line` by the comma character and creates a list named `parts`  
+* `statusGPS = False` This variable represents the status of the GPS module and is initially set to False  
+* `if len(parts) == 15 and parts[0] == b'$GPGGA':` Checks whether the length of the list `parts` is 15 and its first element is `b'$GPGGA'`  
+* `fix = parts[6]` The element `parts[6]` represents the fix status in the GPS data  
+* `if fix == b'0':` If the fix status is `"0"` (meaning no valid location fix),  
+* `continue` Skips to the next iteration of the loop  
+* `latitude = convertToDegree(parts[2], parts[3])` These lines convert the latitude  
+* `longitude = convertToDegree(parts[4], parts[5])` and longitude values from the GPS module into degree representation and assign them to the variables `latitude` and `longitude`  
+* `satellites = parts[7].decode()` Represents the number of satellites in the GPS data  
+* `GPStime = parts[1][0:2].decode() + ":" + parts[1][2:4].decode() + ":" + parts[1][4:6].decode()` Extracts the GPS time (`GPStime`)  
+* `x = [latitude,longitude] ` Creates an array with latitude and longitude values  
+* `print(x)` Prints the data to the shell  
+* `return x` Returns the variable `x` (latitude and longitude)  
+* `if utime.time() - start_time > 1:` Contains a loop that periodically reads GPS data  
+* `start_time = utime.time()` and a function that processes GPS data  
+* `gpsModule.write(b"$PMTK220,100*2F\r\n")  # Set update rate to 10Hz` Ensures the GPS module updates at 10Hz (10 times per second)  
+* `utime.sleep_ms(100)`  
+* `if counterGPS >= 21:` Used to control repeated operations within a specific interval  
+* `counterGPS = 0`  
 
-* `timeout = utime.time() + 8`                                   8 saniye ekleyerek zaman aşımı süresini belirler
-
-* `start_time = utime.time()`    
-
-* `while counterGPS <=  20:`                                   GPS 20 adımın sonunda bulunamazsa sistem konum olmadan düşme bildirimi gönderecek 
-                                   
-* `counterGPS = counterGPS + 1 `                            Bağlantı denetleme sayacı 1 arttırılır
-* `if gpsModule.any():`                                     GPS den gelen verilerin kontrolü sağlanır
-* `line = gpsModule.readline()`                             GPS modülünden bir satır veriyi okur ve line adlı bir değişkene atar. 
-* `parts = line.split(b',')`                                Bu satır, line değişkenindeki veriyi virgül karakterine göre ayırır ve parts adlı bir liste oluşturur.
-* `statusGPS = False`                                    Bu değişken, GPS modülünün durumunu temsil eder ve başlangıçta False olarak ayarlanır.
-* `if len(parts) == 15 and parts[0] == b'$GPGGA':`       parts listesinin uzunluğunun 15 olduğunu ve parts listesinin ilk öğesinin b'$GPGGA' olduğunu kontrol eder.
-* `fix = parts[6]`                                   parts[6] öğesi, GPS verilerindeki düzeltme durumunu temsil eder. 
-* `if fix == b'0':`                                  Eğer düzeltme durumu "0" ise (yani düzeltilmiş konum bilgisi yoksa), 
-* `continue`                                     döngünün bir sonraki adıma atlamasını sağlar
-* `latitude = convertToDegree(parts[2], parts[3])`   Bu satırlar, GPS modülünden alınan enlem 
-* `longitude = convertToDegree(parts[4], parts[5])`  boylam verilerini derece cinsinden temsil eden latitude ve longitude değişkenlerine dönüştürür.
-* `satellites = parts[7].decode()`                   GPS verilerindeki uydu sayısını (satellites) temsil eder
-* `GPStime = parts[1][0:2].decode() + ":" + parts[1][2:4].decode() + ":" + parts[1][4:6].decode()`     GPS zamanını (GPStime) çıkarır             
-* `x = [latitude,longitude] `                        enlem ve boylam verileri ile dizi oluşturulur
-* `print(x)`                                         shell e veriler yazdırılır
-* `return x`                                         x değişkenini döndür (enlem ve boylam)
-* `if utime.time() - start_time > 1:`                                      GPS verilerini periyodik olarak okuyan  bir döngüyü 
-* `start_time = utime.time()`                                          ve GPS verilerini işleyen bir fonksiyonu içerir.
-* `gpsModule.write(b"$PMTK220,100*2F\r\n")  # Set update rate to 10Hz` GPS modülünün 10Hz (10 kez saniyede) güncellenmesini sağlar      
-* `utime.sleep_ms(100)`       
-* `if counterGPS >= 21:`                                               belirli bir aralıkta tekrarlanan işlemleri kontrol etmek için kullanılır.
-* `counterGPS = 0`   
-
-Bu fonksiyon, GPS verilerindeki derece cinsinden enlem ve boylam değerlerini dönüştürmek için kullanılır. raw_degrees ve direction parametreleri alır. Enlem veya boylamın ham değerini alır ve onu derece ve dakika birimi olarak ayrıştırır. Gerekli dönüşümleri yaparak sonuçları converted değişkenine atar. Eğer yön (kuzey veya doğu) güney veya batı ise, sonucu negatif yapar. Sonuç, ondalık noktadan sonra 6 basamağa formatlanır ve döndürülür.
+This function is used to convert latitude and longitude values in degrees from GPS data. It takes the parameters raw_degrees and direction. It receives the raw value of the latitude or longitude and parses it into degree and minute units. After performing the necessary conversions, it assigns the results to the converted variable. If the direction (north or east) is south or west, it makes the result negative. The result is formatted to 6 decimal places and returned.
          
 * `def convertToDegree(raw_degrees, direction):`
 * `raw_float = float(raw_degrees)`
